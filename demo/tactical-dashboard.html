@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TacticaLens — UEFA Euro 2024 Analysis</title>
+<meta name="description" content="Interactive UEFA Euro 2024 passing network analysis dashboard — real StatsBomb data for all 24 teams.">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="./styles.css" rel="stylesheet">
+<script src="euro2024_data.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⚽</div>
+      Tactica<span>Lens</span>
+    </div>
+
+    <div class="match-info">
+      <span class="match-badge">UEFA EURO 2024 · REAL STATSBOMB DATA</span>
+      <span id="headerTeamName">Select a Team</span>
+      <span class="score-display" id="headerMatchCount">—</span>
+      <span id="headerMatchLabel">matches</span>
+    </div>
+
+    <div class="header-controls">
+      <!-- Team selector dropdown -->
+      <div class="team-selector-wrap">
+        <label class="selector-label">SELECT TEAM</label>
+        <div class="custom-select-wrap">
+          <select id="teamSelect" onchange="onTeamSelectChange(this.value)">
+            <option value="" disabled selected>Choose a team…</option>
+          </select>
+          <div class="select-arrow">▾</div>
+        </div>
+      </div>
+      <!-- Venue toggle -->
+      <div class="toggle-group venue-toggle">
+        <button class="toggle-btn active" data-venue="home" onclick="setVenue('home', this)">🏠 HOME</button>
+        <button class="toggle-btn" data-venue="away" onclick="setVenue('away', this)">✈ AWAY</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- PITCH AREA -->
+    <div class="pitch-area">
+      <div class="pitch-header">
+        <div class="formation-badge">
+          <div class="formation-pill" id="formationBadge">—</div>
+          <div class="formation-label">Detected Formation</div>
+        </div>
+        <div class="legend">
+          <span class="legend-label">FILTER:</span>
+          <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)" id="filter-all">
+            <span class="filter-dot all-dot"></span>ALL LINKS
+          </button>
+          <button class="filter-btn" data-filter="strong" onclick="setFilter('strong', this)" id="filter-strong">
+            <span class="filter-dot strong-dot"></span>STRONG
+          </button>
+          <button class="filter-btn" data-filter="medium" onclick="setFilter('medium', this)" id="filter-medium">
+            <span class="filter-dot medium-dot"></span>MEDIUM
+          </button>
+          <button class="filter-btn" data-filter="weak" onclick="setFilter('weak', this)" id="filter-weak">
+            <span class="filter-dot weak-dot"></span>WEAK
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="pitchCanvas"></canvas>
+        <!-- Empty state overlay -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">⚽</div>
+          <div class="empty-title">Select a Team</div>
+          <div class="empty-subtitle">Choose any UEFA Euro 2024 team to view their passing network across all tournament matches</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-placeholder">
+        <div class="ph-icon">📊</div>
+        <div class="ph-text">Select a team to<br>see statistics</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span><span class="status-dot"></span>LIVE ANALYSIS · STATSBOMB OPEN DATA</span>
+    <span>STATSBOMB COORDS · PITCH 120×80 · UEFA EURO 2024</span>
+    <span id="statusInfo">NO TEAM SELECTED</span>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+
+
+</body>
+</html>
