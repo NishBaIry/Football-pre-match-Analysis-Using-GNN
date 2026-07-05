@@ -26,6 +26,7 @@ from .constants import (
 )
 from .graph_metrics import (
     edges_from_adj, importance_scores, critical_node_indices, tag_home_away,
+    striker_threat_scores,
 )
 
 HERE = os.path.dirname(__file__)
@@ -38,6 +39,8 @@ OUT_PATH = os.path.join(HERE, "data", "dashboard_season27.json")
 SEASON_ID = 27
 MIN_MATCHES = 3        # skip (team, formation) combos with too little data
 EDGE_MIN_WEIGHT = 0.02  # passes/min; drop negligible links to cut clutter
+THREAT_MIN_POS_ID = 9   # midfield + forwards only; defender/GK goals are set-piece noise
+THREAT_TOP_K = 2        # man-mark the top-K attacking nodes by threat
 
 # --- GNN feature construction (mirrors phase2/dataset.py; replicated to avoid a
 # fragile cross-import of dataset.py, which imports label_utils at top level) ---
@@ -175,7 +178,40 @@ def _adj_for_matches(team_name: str, match_list: list, position_to_idx: dict):
     return adj, pos_player_counts
 
 
-def _build_nodes(graph: dict, pos_player_name: dict) -> list:
+def _threat_for_matches(team_name: str, match_list: list, position_to_idx: dict) -> dict:
+    """
+    Open-play shot threat per matrix idx over a team+formation's matches.
+    Returns {idx: {"goals": int, "xg": float, "shots": int}}. Only Open Play shots
+    count (drops penalties / free-kicks / corners), so this measures threat the
+    manager can defend by man-marking, not set-piece noise.
+    """
+    threat = defaultdict(lambda: {"goals": 0, "xg": 0.0, "shots": 0})
+    for entry in match_list:
+        ev_path = os.path.join(data_prep.EVENTS_DIR, f"{entry['match_id']}.json")
+        if not os.path.exists(ev_path):
+            continue
+        with open(ev_path) as f:
+            events = json.load(f)
+        for event in events:
+            if event.get("team", {}).get("name") != team_name:
+                continue
+            if event["type"]["name"] != "Shot":
+                continue
+            shot = event.get("shot", {})
+            if shot.get("type", {}).get("name") != "Open Play":
+                continue
+            pos_id = event.get("position", {}).get("id")
+            if pos_id not in position_to_idx:
+                continue
+            idx = position_to_idx[pos_id]
+            threat[idx]["shots"] += 1
+            threat[idx]["xg"] += shot.get("statsbomb_xg", 0.0) or 0.0
+            if shot.get("outcome", {}).get("name") == "Goal":
+                threat[idx]["goals"] += 1
+    return threat
+
+
+def _build_nodes(graph: dict, pos_player_name: dict, threat_by_idx: dict) -> list:
     position_to_idx = graph["position_to_idx"]
     idx_to_pos = {v: k for k, v in position_to_idx.items()}
     n = len(position_to_idx)
@@ -186,8 +222,17 @@ def _build_nodes(graph: dict, pos_player_name: dict) -> list:
     max_imp = max(imp) or 1.0
     critical = set(critical_node_indices(graph["adj_mat"], k=2))
 
+    # Striker threat: open-play goals + xG, attacking positions only (id >= 9)
+    attacking_idxs = {i for i in range(n) if pos_ids[i] >= THREAT_MIN_POS_ID}
+    threat_raw = striker_threat_scores(threat_by_idx, n, attacking_idxs)
+    max_threat = max(threat_raw) or 1.0
+    ranked = sorted((i for i in range(n) if threat_raw[i] > 0),
+                    key=lambda i: threat_raw[i], reverse=True)
+    threat_set = set(ranked[:THREAT_TOP_K])
+
     nodes = []
     for i in range(n):
+        td = threat_by_idx.get(i, {})
         nodes.append({
             "idx": i,
             "pos_id": pos_ids[i],
@@ -198,6 +243,10 @@ def _build_nodes(graph: dict, pos_player_name: dict) -> list:
             "y": coords[i][1],
             "importance": round(imp[i] / max_imp, 3),  # 0..1 for node sizing
             "is_critical": i in critical,
+            "threat_score": round(threat_raw[i] / max_threat, 3),  # 0..1 goal threat
+            "open_play_goals": td.get("goals", 0),
+            "xg": round(td.get("xg", 0.0), 2),
+            "is_threat": i in threat_set,
         })
     return nodes
 
@@ -207,16 +256,24 @@ def _insight_text(team_name: str, nodes: list, predicted: dict) -> str:
     style = predicted["label"]
     if crit:
         crit_str = " and ".join(crit)
-        return (f"{team_name} play a {style} style. Build-up flows through their "
+        text = (f"{team_name} play a {style} style. Build-up flows through their "
                 f"{crit_str} — press there early to disrupt their structure.")
-    return f"{team_name} play a {style} style."
+    else:
+        text = f"{team_name} play a {style} style."
+
+    threats = [nd for nd in nodes if nd["is_threat"]]
+    if threats:
+        t = max(threats, key=lambda nd: nd["threat_score"])
+        text += (f" Man-mark their {t['name']} — {t['open_play_goals']} open-play "
+                 f"goals, {t['xg']} xG.")
+    return text
 
 
 def build():
     with open(PICKLE_PATH, "rb") as f:
         combined_graphs = pickle.load(f)
 
-    teams_index = data_prep._build_teams_index(SEASON_ID)  # {team_id: {name, formations}}
+    teams_index = data_prep._build_teams_index(data_prep.LALIGA, SEASON_ID)  # {team_id: {name, formations}}
 
     with open(MATCHES_PATH) as f:
         matches_meta = json.load(f)
@@ -256,7 +313,8 @@ def build():
             for pos_id, counter in merged_pc.items() if counter
         }
 
-        nodes = _build_nodes(g, pos_player_name)
+        threat_by_idx = _threat_for_matches(team_name, match_list, position_to_idx)
+        nodes = _build_nodes(g, pos_player_name, threat_by_idx)
         edges_combined = edges_from_adj(g["adj_mat"], EDGE_MIN_WEIGHT)
         home_away = tag_home_away(
             edges_from_adj(home_adj, EDGE_MIN_WEIGHT),

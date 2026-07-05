@@ -2,3 +2,6 @@ torch
 torch-geometric
 scikit-learn
 pandas
+fastapi
+uvicorn[standard]
+networkx

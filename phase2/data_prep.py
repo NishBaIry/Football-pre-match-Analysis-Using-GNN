@@ -1,7 +1,11 @@
 """
-Extracts formation-aggregated passing graphs from La Liga StatsBomb data.
+Extracts formation-aggregated passing graphs from StatsBomb data.
 One graph per (team, formation, season) — mirrors the extract.py approach.
 Run from the project root: python phase2/data_prep.py
+
+Training data spans La Liga + Premier League (the model is position-based and
+inductive, so cross-league data is the intended payoff of the design). Val and
+test stay La Liga-only so the dashboard's graphs_test.pkl is unaffected.
 """
 
 import json
@@ -11,12 +15,13 @@ import pickle
 DATA_ROOT = "./open-data/data"
 EVENTS_DIR = os.path.join(DATA_ROOT, "events")
 MATCHES_DIR = os.path.join(DATA_ROOT, "matches")
-COMPETITION_ID = 11
 OUT_DIR = "./phase2/processed"
 
-TRAIN_SEASONS = [37, 38, 39, 40, 41, 26, 25, 23]
-VAL_SEASONS = [24]
-TEST_SEASONS = [27]
+# Splits are lists of (competition_id, season_id) pairs.
+LALIGA, PREM = 11, 2
+TRAIN = [(LALIGA, s) for s in [37, 38, 39, 40, 41, 26, 25, 23]] + [(PREM, 27), (PREM, 44)]
+VAL = [(LALIGA, 24)]
+TEST = [(LALIGA, 27)]  # frontend/test season — unchanged
 
 STATSBOMB_PITCH_LENGTH = 120.0  # yards
 
@@ -25,12 +30,12 @@ def _build_player_pos_dict(lineup: list) -> dict:
     return {p["player"]["id"]: p["position"]["id"] for p in lineup}
 
 
-def _build_teams_index(season_id: int) -> dict:
+def _build_teams_index(competition_id: int, season_id: int) -> dict:
     """
     Returns {team_id: {"name": str, "formations": {formation: [{"match_id", "is_home"}]}}}
     Reads only the first 5 events per match to extract formations (like extract.py).
     """
-    path = os.path.join(MATCHES_DIR, f"{COMPETITION_ID}/{season_id}.json")
+    path = os.path.join(MATCHES_DIR, f"{competition_id}/{season_id}.json")
     if not os.path.exists(path):
         return {}
 
@@ -85,6 +90,7 @@ def _aggregate_group(
     team_name: str,
     formation: str,
     match_list: list,
+    competition_id: int,
     season_id: int,
 ) -> dict | None:
     """
@@ -230,31 +236,34 @@ def _aggregate_group(
         "position_to_idx": position_to_idx,
         "team_id": team_id,
         "formation": formation,
+        "competition_id": competition_id,
         "season_id": season_id,
         "n_matches": n_matches,
     }
 
 
-def _load_season_graphs(season_id: int) -> list:
-    print(f"  Indexing season {season_id}...")
-    teams = _build_teams_index(season_id)
+def _load_season_graphs(competition_id: int, season_id: int) -> list:
+    print(f"  Indexing competition {competition_id}, season {season_id}...")
+    teams = _build_teams_index(competition_id, season_id)
 
     graphs = []
     for team_id, info in teams.items():
         for formation, match_list in info["formations"].items():
-            g = _aggregate_group(team_id, info["name"], formation, match_list, season_id)
+            g = _aggregate_group(
+                team_id, info["name"], formation, match_list, competition_id, season_id
+            )
             if g is not None:
                 graphs.append(g)
 
     return graphs
 
 
-def build_split(seasons: list, name: str):
+def build_split(pairs: list, name: str):
     all_graphs = []
-    for s in seasons:
-        gs = _load_season_graphs(s)
+    for comp, s in pairs:
+        gs = _load_season_graphs(comp, s)
         all_graphs.extend(gs)
-        print(f"    → season {s}: {len(gs)} (team, formation) graphs")
+        print(f"    → competition {comp}, season {s}: {len(gs)} (team, formation) graphs")
 
     out_path = os.path.join(OUT_DIR, f"graphs_{name}.pkl")
     with open(out_path, "wb") as f:
@@ -266,9 +275,9 @@ def build_split(seasons: list, name: str):
 if __name__ == "__main__":
     os.makedirs(OUT_DIR, exist_ok=True)
     print("Building train split...")
-    build_split(TRAIN_SEASONS, "train")
+    build_split(TRAIN, "train")
     print("Building val split...")
-    build_split(VAL_SEASONS, "val")
+    build_split(VAL, "val")
     print("Building test split...")
-    build_split(TEST_SEASONS, "test")
+    build_split(TEST, "test")
     print("Done.")

@@ -35,6 +35,28 @@ def importance_scores(adj: list) -> list:
     return scores
 
 
+def striker_threat_scores(shot_data_by_idx: dict, n: int, attacking_idxs: set,
+                          w_xg: float = 1.0) -> list:
+    """
+    Per-node goal threat = open-play goals + w_xg * open-play xG, scored only for
+    attacking nodes (midfield + forwards; defenders/GK stay 0.0 since their goals
+    are set-piece noise). This complements passing centrality, which structurally
+    under-rates strikers -- the terminal node of an attack rather than a hub.
+
+    shot_data_by_idx[idx] = {"goals": int, "xg": float, "shots": int}
+    Returns raw per-node float; normalization to 0..1 happens in the build.
+    """
+    scores = [0.0] * n
+    for idx in range(n):
+        if idx not in attacking_idxs:
+            continue
+        d = shot_data_by_idx.get(idx)
+        if not d:
+            continue
+        scores[idx] = round(d["goals"] + w_xg * d["xg"], 4)
+    return scores
+
+
 def critical_node_indices(adj: list, k: int = 2) -> list:
     """
     Top-k nodes by betweenness centrality on the weighted passing graph -- the
