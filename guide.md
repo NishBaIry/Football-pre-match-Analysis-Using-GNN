@@ -96,7 +96,7 @@ The threshold uses `median × 1.12`, where `median` is **that team's own median 
 
 **The question it answers:** "Given a team's passing shape, what *style* do they play — Possession, Counter, or Defensive?" The GNN looks at the whole passing network and outputs one of those three labels.
 
-> **A quick number correction:** the per-node feature vector is **28 numbers, not 128.** The `64` you might be thinking of is the *hidden* size inside the network (see below). So the shape is **28 → 64 → 64 → 3**.
+
 
 ### What a "graph" is here
 
@@ -104,7 +104,7 @@ Each team's formation becomes a small graph:
 
 - **11 nodes** — one per position on the pitch (goalkeeper, right-back, defensive mid, striker, …). Not per player — **per position**, so a model trained on 2012 Barcelona still works on 2024 Leverkusen.
 - **Edges** — a link between two positions, weighted by **passes per minute** between them. Thick edge = those two positions combine constantly.
-
+gi
 ### The 28 numbers on each node (the features used for training)
 
 Every one of the 11 nodes carries a **28-dimensional feature vector** — a list of 28 numbers describing that position:
