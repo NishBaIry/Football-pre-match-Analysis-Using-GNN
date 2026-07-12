@@ -552,13 +552,9 @@ function wire() {
     $("formationPopoverB").classList.add("hidden");
   });
 
-  document.querySelectorAll("#venueSeg .seg").forEach((b) => {
-    b.addEventListener("click", () => {
-      document.querySelectorAll("#venueSeg .seg").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      VENUE = b.dataset.venue;
-      render();
-    });
+  $("venueSelect").addEventListener("change", (e) => {
+    VENUE = e.target.value;
+    render();
   });
 
   document.querySelectorAll(".tab").forEach((b) => {

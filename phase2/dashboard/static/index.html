@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tactical Intelligence — La Liga 2015/16</title>
-  <link rel="stylesheet" href="/static/styles.css?v=3" />
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
 </head>
 <body>
   <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -43,12 +43,12 @@
       <!-- Venue filter, only for the Passing Network tab -->
       <div class="control" id="venueControl">
         <label>Matches</label>
-        <div class="segmented" id="venueSeg">
-          <button class="seg active" data-venue="both" type="button">Both</button>
-          <button class="seg" data-venue="home" type="button">Home</button>
-          <button class="seg" data-venue="away" type="button">Away</button>
-          <button class="seg" data-venue="compare" type="button">Compare</button>
-        </div>
+        <select id="venueSelect" class="select">
+          <option value="both">Both</option>
+          <option value="home">Home</option>
+          <option value="away">Away</option>
+          <option value="compare">Compare</option>
+        </select>
       </div>
 
       <!-- Second selector, only for Dominance tab -->
@@ -89,6 +89,6 @@
     <aside class="insight" id="insight"></aside>
   </main>
 
-  <script src="/static/app.js?v=3"></script>
+  <script src="/static/app.js?v=4"></script>
 </body>
 </html>
