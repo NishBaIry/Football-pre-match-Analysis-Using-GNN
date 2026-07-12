@@ -77,6 +77,7 @@ const A = { team: null, formation: null };
 const B = { team: null, formation: null };
 let TEAMS = [];
 let TAB = "network";
+let VENUE = "both";   // Passing Network venue filter: both | home | away | compare
 
 // ---- pitch ----
 function drawPitch(root) {
@@ -238,12 +239,11 @@ function setPitchHead() {
   } else if (TAB === "counterpress") {
     t.textContent = A.team.name;
     g.textContent = "Counter-press windows";
-  } else if (TAB === "homeaway") {
-    t.textContent = A.team.name;
-    g.textContent = `Home vs Away · ${fLabel(A.team, A.formation)}`;
   } else {
     t.textContent = A.team.name;
-    g.textContent = `Passing network · ${fLabel(A.team, A.formation)}`;
+    const vlabel = { both: "Passing network", home: "Home network",
+      away: "Away network", compare: "Home vs Away" }[VENUE];
+    g.textContent = `${vlabel} · ${fLabel(A.team, A.formation)}`;
   }
 }
 
@@ -254,7 +254,6 @@ async function render() {
   $("insight").innerHTML = '<div class="loading">Loading</div>';
   try {
     if (TAB === "network") await renderNetwork(svg);
-    else if (TAB === "homeaway") await renderHomeAway(svg);
     else if (TAB === "dominance") await renderDominance(svg);
     else if (TAB === "counterpress") await renderCounterpress(svg);
     enter(document.querySelector(".pitch-wrap"));
@@ -265,17 +264,54 @@ async function render() {
   }
 }
 
+// Pull one venue's network out of the tagged home/away edge list, re-keying the
+// per-venue weight onto `weight` so it renders like any other weighted network.
+function venueEdges(homeAway, key) {
+  return homeAway
+    .filter((e) => e[key] > 0)
+    .map((e) => ({ src_idx: e.src_idx, dst_idx: e.dst_idx, weight: e[key] }));
+}
+
+// Compare view (old Home-vs-Away overlay): a few shared links for context (thin,
+// faint), then ALL the venue-specific links on top -- those differences are the point.
+function drawCompareEdges(svg, homeAway, byIdx) {
+  const COL = { home_only: C.you, away_only: "#f472b6", shared: C.ha };
+  const maxW = Math.max(...homeAway.map((e) => e.weight), 0.001);
+  const shown = [
+    ...topEdges(homeAway.filter((e) => e.tag === "shared"), 8),
+    ...homeAway.filter((e) => e.tag !== "shared"),
+  ];
+  shown.forEach((e) => {
+    const t = e.weight / maxW;
+    drawEdge(svg, byIdx[e.src_idx], byIdx[e.dst_idx], COL[e.tag],
+      e.tag === "shared" ? 0.5 : 0.6 + t * 1.8,
+      e.tag === "shared" ? 0.3 : 0.9);
+  });
+}
+
 async function renderNetwork(svg) {
   const d = await api(`/api/network/${A.team.team_id}/${A.formation}`);
   drawPitch(svg);
-  const edges = topEdges(d.edges, 16);
-  const maxW = Math.max(...edges.map((e) => e.weight), 0.001);
   const byIdx = Object.fromEntries(d.nodes.map((n) => [n.idx, n]));
-  edges.forEach((e) => {
-    const t = e.weight / maxW;
-    drawEdge(svg, byIdx[e.src_idx], byIdx[e.dst_idx], edgeColor(t), 0.4 + t * 2.2, 0.55 + t * 0.45);
-  });
-  d.nodes.forEach((n) => drawNode(svg, n, { fill: C.node }));
+
+  if (VENUE === "compare") {
+    drawCompareEdges(svg, d.home_away, byIdx);
+  } else {
+    // both / home / away all render as one weighted network, just from a
+    // different edge set. Nodes stay season-wide (see fill below).
+    const edgeSet = VENUE === "home" ? venueEdges(d.home_away, "home_weight")
+      : VENUE === "away" ? venueEdges(d.home_away, "away_weight")
+      : d.edges;
+    const edges = topEdges(edgeSet, 16);
+    const maxW = Math.max(...edges.map((e) => e.weight), 0.001);
+    edges.forEach((e) => {
+      const t = e.weight / maxW;
+      drawEdge(svg, byIdx[e.src_idx], byIdx[e.dst_idx], edgeColor(t), 0.4 + t * 2.2, 0.55 + t * 0.45);
+    });
+  }
+  // Node markers (size = involvement, press ring, man-mark halo, GNN style) are
+  // season-wide identity, unaffected by the venue filter -- only edges change.
+  d.nodes.forEach((n) => drawNode(svg, n, { fill: VENUE === "compare" ? C.ha : C.node }));
 
   const p = d.predicted_style;
   const probs = Object.entries(p.probs).map(([k, v]) =>
@@ -287,10 +323,29 @@ async function renderNetwork(svg) {
     .sort((a, b) => b.threat_score - a.threat_score)
     .map((n) => `<li><span class="dot threat"></span>${n.name}`
       + `<span class="sub">${n.open_play_goals} goals · ${n.xg} xG</span></li>`).join("");
+
+  const venueNote = {
+    both: `Combined passing network across all ${d.n_matches} matches.`,
+    home: `Home passing network only (${d.n_home} matches). Node markers stay season-wide.`,
+    away: `Away passing network only (${d.n_away} matches). Node markers stay season-wide.`,
+    compare: `Home (${d.n_home}) vs away (${d.n_away}) links overlaid — cyan = home only, pink = away only, grey = both.`,
+  }[VENUE];
+
+  let compareCounts = "";
+  if (VENUE === "compare") {
+    const counts = { home_only: 0, away_only: 0, shared: 0 };
+    d.home_away.forEach((e) => counts[e.tag]++);
+    compareCounts = statRow("Home-only links", counts.home_only)
+      + statRow("Away-only links", counts.away_only)
+      + statRow("Shared links", counts.shared);
+  }
+
   $("insight").innerHTML = `
     <h2>${d.team_name} · ${d.formation_label}</h2>
     <div class="badge">${p.label}<span class="conf">${Math.round(p.confidence * 100)}% confident</span></div>
     <p class="insight-text">${d.insight}</p>
+    <p class="insight-text" style="font-size:12px;border-left-color:var(--muted)">${venueNote}</p>
+    ${compareCounts}
     <h2>Key positions to neutralize</h2>
     <ul class="key-list">${crit || "<li>—</li>"}</ul>
     <h2 style="margin-top:18px">Primary goal threats — man-mark</h2>
@@ -303,39 +358,6 @@ async function renderNetwork(svg) {
     ${statRow("Avg pass length", d.match_stats.avg_pass_length + " yd")}
     ${statRow("Def-third touches", pct(d.match_stats.defensive_third_touch_pct))}`;
   setLegend("network");
-}
-
-async function renderHomeAway(svg) {
-  const d = await api(`/api/home-away/${A.team.team_id}/${A.formation}`);
-  drawPitch(svg);
-  const byIdx = Object.fromEntries(d.nodes.map((n) => [n.idx, n]));
-  const COL = { home_only: C.you, away_only: "#f472b6", shared: C.ha };
-  const maxW = Math.max(...d.edges.map((e) => e.weight), 0.001);
-  // A few shared links for context (thin, faint), then ALL the venue-specific
-  // links on top -- those differences are the whole point of this view.
-  const shown = [
-    ...topEdges(d.edges.filter((e) => e.tag === "shared"), 8),
-    ...d.edges.filter((e) => e.tag !== "shared"),
-  ];
-  shown.forEach((e) => {
-    const t = e.weight / maxW;
-    drawEdge(svg, byIdx[e.src_idx], byIdx[e.dst_idx], COL[e.tag],
-      e.tag === "shared" ? 0.5 : 0.6 + t * 1.8,
-      e.tag === "shared" ? 0.3 : 0.9);
-  });
-  d.nodes.forEach((n) => drawNode(svg, n, { fill: C.ha }));
-
-  const counts = { home_only: 0, away_only: 0, shared: 0 };
-  d.edges.forEach((e) => counts[e.tag]++);
-  $("insight").innerHTML = `
-    <h2>${d.team_name} · ${d.formation_label}</h2>
-    <p class="insight-text">How the passing structure changes between home (${d.n_home})
-      and away (${d.n_away}) matches. Links present in only one venue reveal where they
-      adapt their build-up.</p>
-    ${statRow("Home-only links", counts.home_only)}
-    ${statRow("Away-only links", counts.away_only)}
-    ${statRow("Shared links", counts.shared)}`;
-  setLegend("homeaway");
 }
 
 async function renderDominance(svg) {
@@ -405,7 +427,14 @@ function pct(v) { return Math.round(v * 100) + "%"; }
 
 function setLegend(tab) {
   const L = $("legend");
-  if (tab === "network") {
+  if (tab === "network" && VENUE === "compare") {
+    L.innerHTML = `<h3>Edges</h3>
+      <div class="row"><span class="swatch" style="background:${C.you}"></span> home only</div>
+      <div class="row"><span class="swatch" style="background:#f472b6"></span> away only</div>
+      <div class="row"><span class="swatch" style="background:${C.ha}"></span> both</div>
+      <div class="row" style="margin-top:12px"><span class="dot crit"></span> critical position — press</div>
+      <div class="row"><span class="dot threat"></span> goal threat — man-mark</div>`;
+  } else if (tab === "network") {
     L.innerHTML = `<h3>Strongest pass links</h3>
       <div class="gradient-bar"></div>
       <div class="gradient-labels"><span>less</span><span>more</span></div>
@@ -413,11 +442,6 @@ function setLegend(tab) {
       <div class="row"><span class="dot threat"></span> goal threat — man-mark</div>
       <div class="row"><span class="swatch" style="background:${C.node}"></span> node size = involvement</div>
       <div class="row" style="margin-top:6px;font-size:11px">Only the top links are drawn to keep it readable.</div>`;
-  } else if (tab === "homeaway") {
-    L.innerHTML = `<h3>Edges</h3>
-      <div class="row"><span class="swatch" style="background:${C.you}"></span> home only</div>
-      <div class="row"><span class="swatch" style="background:#f472b6"></span> away only</div>
-      <div class="row"><span class="swatch" style="background:${C.ha}"></span> both</div>`;
   } else if (tab === "dominance") {
     L.innerHTML = `<h3>Zones</h3>
       <div class="row"><span class="swatch" style="background:${C.zoneA}"></span> your control</div>
@@ -528,6 +552,15 @@ function wire() {
     $("formationPopoverB").classList.add("hidden");
   });
 
+  document.querySelectorAll("#venueSeg .seg").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#venueSeg .seg").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      VENUE = b.dataset.venue;
+      render();
+    });
+  });
+
   document.querySelectorAll(".tab").forEach((b) => {
     b.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
@@ -535,6 +568,7 @@ function wire() {
       positionIndicator();
       TAB = b.dataset.tab;
       $("opponentControls").classList.toggle("hidden", TAB !== "dominance");
+      $("venueControl").classList.toggle("hidden", TAB !== "network");
       $("teamLabelA").textContent = TAB === "dominance" ? "Your team" : "Team";
       render();
     });

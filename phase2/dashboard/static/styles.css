@@ -152,6 +152,22 @@ body {
 .formation-tile .label { font-size: 13px; font-weight: 700; margin-top: 6px; }
 .formation-tile .meta { font-size: 10px; color: var(--muted); }
 
+/* ---- Venue segmented control (Both / Home / Away / Compare) ---- */
+.segmented {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.seg {
+  background: transparent; color: var(--muted); border: none; padding: 8px 4px;
+  border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: color .2s var(--ease), background .2s var(--ease);
+}
+.seg:hover { color: var(--text); }
+.seg.active {
+  color: #04121c; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 4px 12px rgba(34,211,238,.3);
+}
+
 .opponent-controls { animation: enter .35s var(--ease); }
 .opponent-controls .divider {
   font-size: 11px; text-transform: uppercase; letter-spacing: .9px; color: var(--accent);

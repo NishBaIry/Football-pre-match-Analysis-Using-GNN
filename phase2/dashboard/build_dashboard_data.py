@@ -120,24 +120,35 @@ def _load_player_short_names(match_ids: list) -> dict:
     return names
 
 
-def _adj_for_matches(team_name: str, match_list: list, position_to_idx: dict):
+def _venue_split_and_threat(team_name: str, match_list: list, position_to_idx: dict):
     """
-    Passes-per-minute adjacency for a subset of matches, in a FIXED idx space.
-    Also tallies which player started each position (for display names).
-    Returns (adj, pos_player_counts) where pos_player_counts[pos_id] = Counter(player_id).
+    ONE pass over a team+formation's matches -- reads each event file exactly once
+    and computes everything the merged Passing Network tab needs, together:
+      - home_adj / away_adj : passes-per-minute adjacency, split by venue (fixed idx space)
+      - threat_by_idx       : {idx: {goals, xg, shots}} open-play shot threat (both venues)
+      - pos_player_counts   : {pos_id: Counter(player_id)} for display names
+
+    This replaces the old two-scan approach (_adj_for_matches for home, again for
+    away, then _threat_for_matches over all matches), which opened each event file
+    twice. Only open-play shots count toward threat (drops penalties / free-kicks /
+    corners), so it stays defendable-by-man-marking rather than set-piece noise.
     """
     n = len(position_to_idx)
-    raw = [[0] * n for _ in range(n)]
+    raw = {True: [[0] * n for _ in range(n)], False: [[0] * n for _ in range(n)]}
+    seconds = {True: 0.0, False: 0.0}
     pos_player_counts = defaultdict(Counter)
-    total_seconds = 0.0
-    n_matches = 0
+    threat = defaultdict(lambda: {"goals": 0, "xg": 0.0, "shots": 0})
 
-    for entry in match_list:
+    # Visit home matches first, then away (stable within each) so the modal-starter
+    # tie-break for display names is identical to the old home-then-away two-scan.
+    for entry in sorted(match_list, key=lambda e: not e["is_home"]):
         ev_path = os.path.join(data_prep.EVENTS_DIR, f"{entry['match_id']}.json")
         if not os.path.exists(ev_path):
             continue
         with open(ev_path) as f:
             events = json.load(f)
+
+        is_home = bool(entry["is_home"])
 
         player_pos_dict = {}
         for event in events[:5]:
@@ -161,54 +172,33 @@ def _adj_for_matches(team_name: str, match_list: list, position_to_idx: dict):
                 recipient_id = event.get("pass", {}).get("recipient", {}).get("id")
                 recipient_pos_id = player_pos_dict.get(recipient_id)
                 if pos_id in position_to_idx and recipient_pos_id in position_to_idx:
-                    raw[position_to_idx[pos_id]][position_to_idx[recipient_pos_id]] += 1
+                    raw[is_home][position_to_idx[pos_id]][position_to_idx[recipient_pos_id]] += 1
+            elif etype == "Shot":
+                shot = event.get("shot", {})
+                if shot.get("type", {}).get("name") == "Open Play":
+                    pos_id = event.get("position", {}).get("id")
+                    if pos_id in position_to_idx:
+                        idx = position_to_idx[pos_id]
+                        threat[idx]["shots"] += 1
+                        threat[idx]["xg"] += shot.get("statsbomb_xg", 0.0) or 0.0
+                        if shot.get("outcome", {}).get("name") == "Goal":
+                            threat[idx]["goals"] += 1
             elif etype == "Half End":
                 ts = event.get("timestamp", "00:00:00.000").split(":")
                 match_duration += int(ts[0]) * 3600 + int(ts[1]) * 60 + float(ts[2])
 
         if match_duration < 1:
             match_duration = 90 * 60
-        total_seconds += match_duration
-        n_matches += 1
+        seconds[is_home] += match_duration
 
-    if n_matches == 0 or total_seconds == 0:
-        return [[0.0] * n for _ in range(n)], pos_player_counts
-    minutes = total_seconds / 60.0
-    adj = [[raw[i][j] / minutes for j in range(n)] for i in range(n)]
-    return adj, pos_player_counts
+    def to_adj(is_home: bool):
+        minutes = seconds[is_home] / 60.0
+        if minutes == 0:
+            return [[0.0] * n for _ in range(n)]
+        r = raw[is_home]
+        return [[r[i][j] / minutes for j in range(n)] for i in range(n)]
 
-
-def _threat_for_matches(team_name: str, match_list: list, position_to_idx: dict) -> dict:
-    """
-    Open-play shot threat per matrix idx over a team+formation's matches.
-    Returns {idx: {"goals": int, "xg": float, "shots": int}}. Only Open Play shots
-    count (drops penalties / free-kicks / corners), so this measures threat the
-    manager can defend by man-marking, not set-piece noise.
-    """
-    threat = defaultdict(lambda: {"goals": 0, "xg": 0.0, "shots": 0})
-    for entry in match_list:
-        ev_path = os.path.join(data_prep.EVENTS_DIR, f"{entry['match_id']}.json")
-        if not os.path.exists(ev_path):
-            continue
-        with open(ev_path) as f:
-            events = json.load(f)
-        for event in events:
-            if event.get("team", {}).get("name") != team_name:
-                continue
-            if event["type"]["name"] != "Shot":
-                continue
-            shot = event.get("shot", {})
-            if shot.get("type", {}).get("name") != "Open Play":
-                continue
-            pos_id = event.get("position", {}).get("id")
-            if pos_id not in position_to_idx:
-                continue
-            idx = position_to_idx[pos_id]
-            threat[idx]["shots"] += 1
-            threat[idx]["xg"] += shot.get("statsbomb_xg", 0.0) or 0.0
-            if shot.get("outcome", {}).get("name") == "Goal":
-                threat[idx]["goals"] += 1
-    return threat
+    return to_adj(True), to_adj(False), threat, pos_player_counts
 
 
 def _build_nodes(graph: dict, pos_player_name: dict, threat_by_idx: dict) -> list:
@@ -300,20 +290,16 @@ def build():
         away_matches = [m for m in match_list if not m["is_home"]]
 
         position_to_idx = g["position_to_idx"]
-        home_adj, home_pc = _adj_for_matches(team_name, home_matches, position_to_idx)
-        away_adj, away_pc = _adj_for_matches(team_name, away_matches, position_to_idx)
+        # Single event scan yields home/away adjacency, shot threat, and starter
+        # tallies together (was three scans: home adj, away adj, threat).
+        home_adj, away_adj, threat_by_idx, merged_pc = _venue_split_and_threat(
+            team_name, match_list, position_to_idx)
 
         # Most frequent starter per position (across home + away) -> short name
-        merged_pc = defaultdict(Counter)
-        for pc in (home_pc, away_pc):
-            for pos_id, counter in pc.items():
-                merged_pc[pos_id] += counter
         pos_player_name = {
             pos_id: player_short.get(counter.most_common(1)[0][0], "")
             for pos_id, counter in merged_pc.items() if counter
         }
-
-        threat_by_idx = _threat_for_matches(team_name, match_list, position_to_idx)
         nodes = _build_nodes(g, pos_player_name, threat_by_idx)
         edges_combined = edges_from_adj(g["adj_mat"], EDGE_MIN_WEIGHT)
         home_away = tag_home_away(

@@ -47,27 +47,22 @@ def teams():
 
 @app.get("/api/network/{team_id}/{formation}")
 def network(team_id: str, formation: str):
-    """Feature 1 — opponent passing network + GNN style prediction."""
+    """Feature 1 — opponent passing network + GNN style prediction.
+
+    Carries both the combined edges and the home/away split (with per-edge
+    home_weight/away_weight/tag) so the frontend's Both/Home/Away/Compare venue
+    filter runs entirely client-side off one response — no separate endpoint.
+    """
     g = _graph(team_id, formation)
     return {
         "team_id": g["team_id"], "team_name": g["team_name"],
         "formation": g["formation"], "formation_label": g["formation_label"],
-        "n_matches": g["n_matches"],
+        "n_matches": g["n_matches"], "n_home": g["n_home"], "n_away": g["n_away"],
         "nodes": g["nodes"], "edges": g["edges_combined"],
+        "home_away": g["home_away"],
         "match_stats": g["match_stats"],
         "predicted_style": g["predicted_style"],
         "insight": g["insight"],
-    }
-
-
-@app.get("/api/home-away/{team_id}/{formation}")
-def home_away(team_id: str, formation: str):
-    """Feature 2 — home vs away passing structure for the same formation."""
-    g = _graph(team_id, formation)
-    return {
-        "team_name": g["team_name"], "formation_label": g["formation_label"],
-        "n_home": g["n_home"], "n_away": g["n_away"],
-        "nodes": g["nodes"], "edges": g["home_away"],
     }
 
 
