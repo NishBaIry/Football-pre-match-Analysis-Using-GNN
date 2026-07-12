@@ -1,0 +1,31 @@
+Football Tactical Intelligence Dashboard
+=========================================
+
+Requirements: Python 3.10+, git
+
+1. Clone
+--------
+git clone <repo-url>
+cd <repo-folder>
+
+2. Install dependencies
+-----------------------
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+pip install fastapi "uvicorn[standard]" networkx
+
+3. Run the backend
+------------------
+uvicorn phase2.dashboard.main:app --reload
+
+4. Open the frontend
+--------------------
+http://localhost:8000
+
+Done. No training, no database, no extra setup.
+The trained model and all precomputed data are already in the repo.
+
+---
+Troubleshooting
+- Run uvicorn from the project root (the folder containing phase2/)
+- Port in use? Add --port 8001 and open http://localhost:8001
