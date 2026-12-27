@@ -12,6 +12,9 @@ env/
 # StatsBomb open data (large, cloned separately from github.com/statsbomb/open-data)
 open-data/
 
+# Frontend dependencies (dashboard/frontend)
+node_modules/
+
 # Scratch / logs
 output.txt
 
@@ -20,6 +23,15 @@ output.txt
 .idea/
 .vscode/
 
-# NOTE: model checkpoints (*.pt) and processed graphs (*.pkl) are intentionally
-# NOT ignored — they are committed so the trained model and built datasets are
-# preserved without retraining.
+# Models: commit only what the dashboard needs (the Game Plan GNN, and the
+# receiver formula used to build its match graphs).
+checkpoints/*
+!checkpoints/tactics_season.pt
+!checkpoints/receiver.npz
+
+# Rebuilt in seconds by preprocessing/build_match_graphs.py and models/next_season.py
+processed/match_graphs.pkl
+processed/match_graphs_1617.pkl
+
+# Saved test predictions; regenerate with evaluation/evaluate_tactics.py and experiments/other_models.py
+experiments/results/season/

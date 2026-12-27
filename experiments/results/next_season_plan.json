@@ -1,0 +1,280 @@
+{
+ "gain": {
+  "Formation average": {
+   "zone_press": 0.0,
+   "zone_lost": 0.0,
+   "zone_box": 0.0,
+   "pos_press": 0.0,
+   "pos_box": 0.0,
+   "team_box": 0.0,
+   "link_n": 0.0,
+   "link_fail": 0.0,
+   "average": 0.0
+  },
+  "Weighted history": {
+   "zone_press": 21.871137619018555,
+   "zone_lost": 5.3643646240234375,
+   "zone_box": 15.888059616088867,
+   "pos_press": 2.8329312801361084,
+   "pos_box": 7.421726226806641,
+   "team_box": 55.67592239379883,
+   "link_n": 7.6949357986450195,
+   "link_fail": 7.63523006439209,
+   "average": 15.548038452863693
+  },
+  "GNN": {
+   "zone_press": 24.63595199584961,
+   "zone_lost": 4.883962631225586,
+   "zone_box": 19.58087730407715,
+   "pos_press": 4.565435409545898,
+   "pos_box": 9.87440299987793,
+   "team_box": 53.343807220458984,
+   "link_n": 6.258153915405273,
+   "link_fail": 7.458991050720215,
+   "average": 16.32519781589508
+  }
+ },
+ "gaps": {
+  "GNN minus Weighted history": {
+   "zone_press": [
+    2.765,
+    -0.965,
+    5.543
+   ],
+   "zone_lost": [
+    -0.48,
+    -9.527,
+    8.105
+   ],
+   "zone_box": [
+    3.693,
+    -5.375,
+    11.349
+   ],
+   "pos_press": [
+    1.732,
+    -0.965,
+    4.519
+   ],
+   "pos_box": [
+    2.453,
+    -3.011,
+    7.748
+   ],
+   "team_box": [
+    -2.332,
+    -14.651,
+    4.296
+   ],
+   "link_n": [
+    -1.437,
+    -2.23,
+    -0.368
+   ],
+   "link_fail": [
+    -0.176,
+    -1.88,
+    1.412
+   ],
+   "average": [
+    0.777,
+    -3.818,
+    4.274
+   ]
+  },
+  "GNN minus Formation average": {
+   "zone_press": [
+    24.636,
+    16.476,
+    31.137
+   ],
+   "zone_lost": [
+    4.884,
+    -10.455,
+    18.957
+   ],
+   "zone_box": [
+    19.581,
+    6.459,
+    31.244
+   ],
+   "pos_press": [
+    4.565,
+    -3.216,
+    12.727
+   ],
+   "pos_box": [
+    9.874,
+    0.592,
+    18.553
+   ],
+   "team_box": [
+    53.344,
+    19.808,
+    72.167
+   ],
+   "link_n": [
+    6.258,
+    3.748,
+    8.424
+   ],
+   "link_fail": [
+    7.459,
+    3.591,
+    10.993
+   ],
+   "average": [
+    16.325,
+    6.637,
+    23.591
+   ]
+  }
+ },
+ "coach": {
+  "Formation average": {
+   "top 3 pressured zones": 52.98,
+   "top 3 pressured positions": 47.02,
+   "top 3 box-entry zones": 66.67,
+   "top 3 box-entry positions": 44.64,
+   "10 busiest links": 25.71,
+   "box entries, average miss": 5.03,
+   "box entries within 3 (%)": 37.5
+  },
+  "Weighted history": {
+   "top 3 pressured zones": 58.33,
+   "top 3 pressured positions": 45.24,
+   "top 3 box-entry zones": 66.67,
+   "top 3 box-entry positions": 44.05,
+   "10 busiest links": 28.04,
+   "box entries, average miss": 3.38,
+   "box entries within 3 (%)": 57.14
+  },
+  "GNN": {
+   "top 3 pressured zones": 58.33,
+   "top 3 pressured positions": 44.64,
+   "top 3 box-entry zones": 64.88,
+   "top 3 box-entry positions": 44.64,
+   "10 busiest links": 28.39,
+   "box entries, average miss": 3.56,
+   "box entries within 3 (%)": 51.79
+  }
+ },
+ "opener": {
+  "Barcelona": {
+   "GNN": {
+    "box entries": 27.0,
+    "pressured": [
+     "attacking half, right 42 (x1.44)",
+     "attacking half, left 38 (x1.24)",
+     "attacking half, centre 36 (x1.87)"
+    ],
+    "loses it, own half": [
+     "own half, left 3.1 (x0.51)",
+     "own half, right 3.1 (x0.48)",
+     "own half, centre 2.5 (x0.61)"
+    ],
+    "box entries from": [
+     "final quarter, right 6.9 (x2.09)",
+     "final quarter, left 6.4 (x2.21)",
+     "final quarter, centre 5.5 (x4.81)"
+    ],
+    "pressured positions": [
+     "RW 42",
+     "LW 41",
+     "RB 31"
+    ],
+    "box-entry positions": [
+     "RW 6.4",
+     "RB 3.7",
+     "LW 3.4"
+    ]
+   },
+   "real": {
+    "box entries": 31.0,
+    "pressured": [
+     "final quarter, centre 40",
+     "final quarter, left 37",
+     "attacking half, centre 31"
+    ],
+    "loses it, own half": [
+     "own half, right 4",
+     "own box end, right 2",
+     "own box end, left 1"
+    ],
+    "box entries from": [
+     "final quarter, right 12",
+     "final quarter, left 9",
+     "final quarter, centre 5"
+    ],
+    "pressured positions": [
+     "RW 54",
+     "RCM 36",
+     "LCM 34"
+    ],
+    "box-entry positions": [
+     "RW 15",
+     "LW 5",
+     "RCM 4"
+    ]
+   }
+  },
+  "Real Betis": {
+   "GNN": {
+    "box entries": 4.8,
+    "pressured": [
+     "attacking half, right 26 (x0.89)",
+     "attacking half, left 23 (x0.76)",
+     "own half, left 22 (x1.02)"
+    ],
+    "loses it, own half": [
+     "own half, right 8.7 (x1.36)",
+     "own half, left 7.7 (x1.27)",
+     "own box end, centre 6.9 (x1.90)"
+    ],
+    "box entries from": [
+     "final quarter, right 1.8 (x0.55)",
+     "final quarter, left 1.3 (x0.46)",
+     "final quarter, centre 0.5 (x0.42)"
+    ],
+    "pressured positions": [
+     "CAM 21",
+     "LW 20",
+     "ST 17"
+    ],
+    "box-entry positions": [
+     "CAM 0.9",
+     "LW 0.7",
+     "RW 0.6"
+    ]
+   },
+   "real": {
+    "box entries": 2.0,
+    "pressured": [
+     "attacking half, left 17",
+     "attacking half, right 14",
+     "own half, left 13"
+    ],
+    "loses it, own half": [
+     "own box end, centre 7",
+     "own half, left 7",
+     "own box end, left 6"
+    ],
+    "box entries from": [
+     "final quarter, left 1",
+     "attacking half, right 1",
+     "own box end, left 0"
+    ],
+    "pressured positions": [
+     "RCF 25",
+     "LCF 17",
+     "LWB 14"
+    ],
+    "box-entry positions": [
+     "RCM 1",
+     "LCM 1",
+     "GK 0"
+    ]
+   }
+  }
+ }
+}

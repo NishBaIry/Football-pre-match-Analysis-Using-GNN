@@ -1,0 +1,3117 @@
+{
+ "guessed": {
+  "all": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -27.22,
+      -32.57,
+      -21.16
+     ],
+     "coach": 3.74,
+     "coach lead": [
+      -0.58,
+      -0.75,
+      -0.42
+     ]
+    },
+    "Weighted history": {
+     "gain": 27.12,
+     "lead": [
+      -0.1,
+      -0.68,
+      0.54
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      0.0,
+      -0.02,
+      0.02
+     ]
+    },
+    "GNN": {
+     "gain": 27.22,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 26.06,
+     "lead": [
+      -1.16,
+      -2.89,
+      0.56
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.03,
+      -0.07,
+      0.01
+     ]
+    },
+    "boosted trees": {
+     "gain": 26.33,
+     "lead": [
+      -0.89,
+      -1.94,
+      0.2
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.03,
+      -0.06,
+      0.01
+     ]
+    },
+    "support vectors": {
+     "gain": 26.0,
+     "lead": [
+      -1.22,
+      -2.6,
+      0.17
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.03,
+      -0.07,
+      0.01
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 26.67,
+     "lead": [
+      -0.55,
+      -1.49,
+      0.39
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      -0.02,
+      -0.04,
+      0.01
+     ]
+    },
+    "plain network": {
+     "gain": 26.96,
+     "lead": [
+      -0.26,
+      -1.07,
+      0.51
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      -0.0,
+      -0.03,
+      0.02
+     ]
+    },
+    "transformer": {
+     "gain": 27.14,
+     "lead": [
+      -0.08,
+      -1.56,
+      1.31
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.03,
+      -0.07,
+      0.01
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -8.19,
+      -10.3,
+      -6.08
+     ],
+     "coach": 68.73,
+     "coach lead": [
+      0.12,
+      -0.7,
+      0.92
+     ]
+    },
+    "Weighted history": {
+     "gain": 7.28,
+     "lead": [
+      -0.9,
+      -1.49,
+      -0.3
+     ],
+     "coach": 68.59,
+     "coach lead": [
+      -0.02,
+      -0.47,
+      0.42
+     ]
+    },
+    "GNN": {
+     "gain": 8.19,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 68.61,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 8.14,
+     "lead": [
+      -0.05,
+      -0.36,
+      0.27
+     ],
+     "coach": 68.68,
+     "coach lead": [
+      0.07,
+      -0.37,
+      0.52
+     ]
+    },
+    "boosted trees": {
+     "gain": 8.37,
+     "lead": [
+      0.18,
+      -0.28,
+      0.66
+     ],
+     "coach": 68.78,
+     "coach lead": [
+      0.17,
+      -0.34,
+      0.67
+     ]
+    },
+    "support vectors": {
+     "gain": 4.17,
+     "lead": [
+      -4.02,
+      -5.27,
+      -2.78
+     ],
+     "coach": 67.93,
+     "coach lead": [
+      -0.69,
+      -1.48,
+      0.08
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 8.04,
+     "lead": [
+      -0.15,
+      -0.54,
+      0.25
+     ],
+     "coach": 68.54,
+     "coach lead": [
+      -0.07,
+      -0.52,
+      0.37
+     ]
+    },
+    "plain network": {
+     "gain": 8.59,
+     "lead": [
+      0.41,
+      -0.1,
+      0.92
+     ],
+     "coach": 68.58,
+     "coach lead": [
+      -0.03,
+      -0.65,
+      0.57
+     ]
+    },
+    "transformer": {
+     "gain": 8.51,
+     "lead": [
+      0.32,
+      -0.17,
+      0.8
+     ],
+     "coach": 68.82,
+     "coach lead": [
+      0.21,
+      -0.29,
+      0.71
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -10.87,
+      -12.25,
+      -9.44
+     ],
+     "coach": 24.46,
+     "coach lead": [
+      -6.27,
+      -8.36,
+      -4.18
+     ]
+    },
+    "Weighted history": {
+     "gain": 8.92,
+     "lead": [
+      -1.95,
+      -2.5,
+      -1.41
+     ],
+     "coach": 29.35,
+     "coach lead": [
+      -1.38,
+      -2.42,
+      -0.33
+     ]
+    },
+    "GNN": {
+     "gain": 10.87,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 30.73,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 10.35,
+     "lead": [
+      -0.52,
+      -0.91,
+      -0.14
+     ],
+     "coach": 30.32,
+     "coach lead": [
+      -0.42,
+      -1.42,
+      0.53
+     ]
+    },
+    "boosted trees": {
+     "gain": 11.06,
+     "lead": [
+      0.18,
+      -0.21,
+      0.57
+     ],
+     "coach": 30.61,
+     "coach lead": [
+      -0.13,
+      -1.14,
+      0.85
+     ]
+    },
+    "support vectors": {
+     "gain": -0.86,
+     "lead": [
+      -11.73,
+      -13.41,
+      -9.96
+     ],
+     "coach": 31.61,
+     "coach lead": [
+      0.87,
+      -0.22,
+      1.96
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 9.9,
+     "lead": [
+      -0.97,
+      -1.43,
+      -0.51
+     ],
+     "coach": 30.66,
+     "coach lead": [
+      -0.07,
+      -1.26,
+      1.11
+     ]
+    },
+    "plain network": {
+     "gain": 11.11,
+     "lead": [
+      0.24,
+      -0.16,
+      0.64
+     ],
+     "coach": 30.04,
+     "coach lead": [
+      -0.7,
+      -1.89,
+      0.47
+     ]
+    },
+    "transformer": {
+     "gain": 10.11,
+     "lead": [
+      -0.76,
+      -1.16,
+      -0.36
+     ],
+     "coach": 29.53,
+     "coach lead": [
+      -1.2,
+      -2.39,
+      -0.02
+     ]
+    }
+   }
+  },
+  "groups 1-5": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -23.73,
+      -32.0,
+      -14.29
+     ],
+     "coach": 3.64,
+     "coach lead": [
+      -0.46,
+      -0.68,
+      -0.24
+     ]
+    },
+    "Weighted history": {
+     "gain": 24.26,
+     "lead": [
+      0.52,
+      -0.35,
+      1.52
+     ],
+     "coach": 3.17,
+     "coach lead": [
+      0.01,
+      -0.02,
+      0.04
+     ]
+    },
+    "GNN": {
+     "gain": 23.73,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 23.11,
+     "lead": [
+      -0.63,
+      -3.27,
+      2.0
+     ],
+     "coach": 3.23,
+     "coach lead": [
+      -0.05,
+      -0.12,
+      0.01
+     ]
+    },
+    "boosted trees": {
+     "gain": 23.23,
+     "lead": [
+      -0.5,
+      -2.24,
+      1.32
+     ],
+     "coach": 3.21,
+     "coach lead": [
+      -0.04,
+      -0.08,
+      0.01
+     ]
+    },
+    "support vectors": {
+     "gain": 23.31,
+     "lead": [
+      -0.42,
+      -2.52,
+      1.63
+     ],
+     "coach": 3.2,
+     "coach lead": [
+      -0.02,
+      -0.07,
+      0.03
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 23.17,
+     "lead": [
+      -0.57,
+      -1.87,
+      0.72
+     ],
+     "coach": 3.21,
+     "coach lead": [
+      -0.03,
+      -0.06,
+      0.01
+     ]
+    },
+    "plain network": {
+     "gain": 23.36,
+     "lead": [
+      -0.38,
+      -1.87,
+      0.94
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      -0.0,
+      -0.04,
+      0.03
+     ]
+    },
+    "transformer": {
+     "gain": 25.01,
+     "lead": [
+      1.28,
+      -0.79,
+      3.3
+     ],
+     "coach": 3.2,
+     "coach lead": [
+      -0.02,
+      -0.07,
+      0.04
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -7.25,
+      -10.34,
+      -4.23
+     ],
+     "coach": 68.56,
+     "coach lead": [
+      0.51,
+      -0.65,
+      1.68
+     ]
+    },
+    "Weighted history": {
+     "gain": 6.61,
+     "lead": [
+      -0.64,
+      -1.49,
+      0.27
+     ],
+     "coach": 68.0,
+     "coach lead": [
+      -0.05,
+      -0.65,
+      0.56
+     ]
+    },
+    "GNN": {
+     "gain": 7.25,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 68.05,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 7.15,
+     "lead": [
+      -0.09,
+      -0.59,
+      0.4
+     ],
+     "coach": 67.99,
+     "coach lead": [
+      -0.06,
+      -0.61,
+      0.48
+     ]
+    },
+    "boosted trees": {
+     "gain": 7.54,
+     "lead": [
+      0.29,
+      -0.42,
+      0.97
+     ],
+     "coach": 68.15,
+     "coach lead": [
+      0.1,
+      -0.54,
+      0.75
+     ]
+    },
+    "support vectors": {
+     "gain": 2.76,
+     "lead": [
+      -4.49,
+      -6.3,
+      -2.73
+     ],
+     "coach": 67.03,
+     "coach lead": [
+      -1.02,
+      -2.09,
+      0.02
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 7.23,
+     "lead": [
+      -0.02,
+      -0.59,
+      0.58
+     ],
+     "coach": 68.03,
+     "coach lead": [
+      -0.02,
+      -0.6,
+      0.57
+     ]
+    },
+    "plain network": {
+     "gain": 7.32,
+     "lead": [
+      0.07,
+      -0.63,
+      0.79
+     ],
+     "coach": 67.95,
+     "coach lead": [
+      -0.1,
+      -0.95,
+      0.77
+     ]
+    },
+    "transformer": {
+     "gain": 7.81,
+     "lead": [
+      0.56,
+      -0.18,
+      1.27
+     ],
+     "coach": 68.31,
+     "coach lead": [
+      0.26,
+      -0.5,
+      1.01
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -10.38,
+      -12.39,
+      -8.27
+     ],
+     "coach": 24.99,
+     "coach lead": [
+      -4.94,
+      -7.68,
+      -2.14
+     ]
+    },
+    "Weighted history": {
+     "gain": 8.49,
+     "lead": [
+      -1.88,
+      -2.75,
+      -1.0
+     ],
+     "coach": 28.02,
+     "coach lead": [
+      -1.91,
+      -3.48,
+      -0.35
+     ]
+    },
+    "GNN": {
+     "gain": 10.38,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 29.93,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 9.75,
+     "lead": [
+      -0.63,
+      -1.26,
+      0.0
+     ],
+     "coach": 29.01,
+     "coach lead": [
+      -0.93,
+      -2.36,
+      0.51
+     ]
+    },
+    "boosted trees": {
+     "gain": 10.41,
+     "lead": [
+      0.04,
+      -0.57,
+      0.65
+     ],
+     "coach": 30.23,
+     "coach lead": [
+      0.29,
+      -1.09,
+      1.73
+     ]
+    },
+    "support vectors": {
+     "gain": -3.29,
+     "lead": [
+      -13.67,
+      -16.07,
+      -11.16
+     ],
+     "coach": 30.59,
+     "coach lead": [
+      0.65,
+      -0.85,
+      2.19
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 9.34,
+     "lead": [
+      -1.04,
+      -1.75,
+      -0.33
+     ],
+     "coach": 30.36,
+     "coach lead": [
+      0.42,
+      -1.24,
+      2.18
+     ]
+    },
+    "plain network": {
+     "gain": 10.35,
+     "lead": [
+      -0.02,
+      -0.59,
+      0.55
+     ],
+     "coach": 29.66,
+     "coach lead": [
+      -0.27,
+      -2.0,
+      1.43
+     ]
+    },
+    "transformer": {
+     "gain": 9.58,
+     "lead": [
+      -0.8,
+      -1.41,
+      -0.15
+     ],
+     "coach": 28.81,
+     "coach lead": [
+      -1.12,
+      -2.82,
+      0.58
+     ]
+    }
+   }
+  },
+  "groups 6-10": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -30.43,
+      -37.25,
+      -22.84
+     ],
+     "coach": 3.85,
+     "coach lead": [
+      -0.7,
+      -0.94,
+      -0.47
+     ]
+    },
+    "Weighted history": {
+     "gain": 29.76,
+     "lead": [
+      -0.67,
+      -1.48,
+      0.17
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      -0.01,
+      -0.04,
+      0.02
+     ]
+    },
+    "GNN": {
+     "gain": 30.43,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 28.77,
+     "lead": [
+      -1.65,
+      -3.92,
+      0.54
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      -0.01,
+      -0.07,
+      0.05
+     ]
+    },
+    "boosted trees": {
+     "gain": 29.18,
+     "lead": [
+      -1.25,
+      -2.53,
+      0.0
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      -0.01,
+      -0.06,
+      0.03
+     ]
+    },
+    "support vectors": {
+     "gain": 28.47,
+     "lead": [
+      -1.96,
+      -3.96,
+      -0.09
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.04,
+      -0.1,
+      0.01
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 29.89,
+     "lead": [
+      -0.54,
+      -1.93,
+      0.92
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      -0.0,
+      -0.04,
+      0.04
+     ]
+    },
+    "plain network": {
+     "gain": 30.28,
+     "lead": [
+      -0.15,
+      -1.05,
+      0.72
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      -0.0,
+      -0.03,
+      0.03
+     ]
+    },
+    "transformer": {
+     "gain": 29.1,
+     "lead": [
+      -1.33,
+      -3.26,
+      0.56
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.04,
+      -0.1,
+      0.02
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -9.13,
+      -12.11,
+      -6.32
+     ],
+     "coach": 68.91,
+     "coach lead": [
+      -0.27,
+      -1.44,
+      0.85
+     ]
+    },
+    "Weighted history": {
+     "gain": 7.97,
+     "lead": [
+      -1.17,
+      -2.03,
+      -0.34
+     ],
+     "coach": 69.18,
+     "coach lead": [
+      0.0,
+      -0.68,
+      0.68
+     ]
+    },
+    "GNN": {
+     "gain": 9.13,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 69.17,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 9.13,
+     "lead": [
+      -0.01,
+      -0.4,
+      0.38
+     ],
+     "coach": 69.37,
+     "coach lead": [
+      0.2,
+      -0.52,
+      0.9
+     ]
+    },
+    "boosted trees": {
+     "gain": 9.2,
+     "lead": [
+      0.07,
+      -0.58,
+      0.71
+     ],
+     "coach": 69.41,
+     "coach lead": [
+      0.24,
+      -0.58,
+      1.0
+     ]
+    },
+    "support vectors": {
+     "gain": 5.59,
+     "lead": [
+      -3.55,
+      -5.32,
+      -1.8
+     ],
+     "coach": 68.83,
+     "coach lead": [
+      -0.35,
+      -1.54,
+      0.83
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 8.86,
+     "lead": [
+      -0.28,
+      -0.82,
+      0.25
+     ],
+     "coach": 69.05,
+     "coach lead": [
+      -0.12,
+      -0.76,
+      0.56
+     ]
+    },
+    "plain network": {
+     "gain": 9.88,
+     "lead": [
+      0.74,
+      -0.02,
+      1.49
+     ],
+     "coach": 69.21,
+     "coach lead": [
+      0.04,
+      -0.83,
+      0.86
+     ]
+    },
+    "transformer": {
+     "gain": 9.22,
+     "lead": [
+      0.08,
+      -0.56,
+      0.72
+     ],
+     "coach": 69.34,
+     "coach lead": [
+      0.16,
+      -0.5,
+      0.82
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -11.37,
+      -13.34,
+      -9.4
+     ],
+     "coach": 23.92,
+     "coach lead": [
+      -7.61,
+      -10.55,
+      -4.61
+     ]
+    },
+    "Weighted history": {
+     "gain": 9.35,
+     "lead": [
+      -2.02,
+      -2.7,
+      -1.3
+     ],
+     "coach": 30.68,
+     "coach lead": [
+      -0.85,
+      -2.3,
+      0.63
+     ]
+    },
+    "GNN": {
+     "gain": 11.37,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 31.53,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 10.95,
+     "lead": [
+      -0.42,
+      -0.89,
+      0.06
+     ],
+     "coach": 31.63,
+     "coach lead": [
+      0.09,
+      -1.34,
+      1.44
+     ]
+    },
+    "boosted trees": {
+     "gain": 11.7,
+     "lead": [
+      0.33,
+      -0.19,
+      0.83
+     ],
+     "coach": 30.98,
+     "coach lead": [
+      -0.55,
+      -2.05,
+      0.96
+     ]
+    },
+    "support vectors": {
+     "gain": 1.59,
+     "lead": [
+      -9.78,
+      -12.02,
+      -7.47
+     ],
+     "coach": 32.63,
+     "coach lead": [
+      1.09,
+      -0.45,
+      2.72
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 10.46,
+     "lead": [
+      -0.91,
+      -1.51,
+      -0.3
+     ],
+     "coach": 30.97,
+     "coach lead": [
+      -0.56,
+      -2.21,
+      1.15
+     ]
+    },
+    "plain network": {
+     "gain": 11.87,
+     "lead": [
+      0.5,
+      -0.06,
+      1.06
+     ],
+     "coach": 30.41,
+     "coach lead": [
+      -1.12,
+      -2.83,
+      0.5
+     ]
+    },
+    "transformer": {
+     "gain": 10.65,
+     "lead": [
+      -0.73,
+      -1.22,
+      -0.23
+     ],
+     "coach": 30.26,
+     "coach lead": [
+      -1.27,
+      -2.97,
+      0.45
+     ]
+    }
+   }
+  },
+  "2016/17": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -58.68,
+      -71.18,
+      -38.66
+     ],
+     "coach": 5.05,
+     "coach lead": [
+      -1.73,
+      -2.9,
+      -0.61
+     ]
+    },
+    "Weighted history": {
+     "gain": 58.83,
+     "lead": [
+      0.14,
+      -2.44,
+      4.85
+     ],
+     "coach": 3.17,
+     "coach lead": [
+      0.14,
+      -0.03,
+      0.3
+     ]
+    },
+    "GNN": {
+     "gain": 58.68,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.32,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 58.8,
+     "lead": [
+      0.12,
+      -2.94,
+      4.09
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      0.14,
+      -0.08,
+      0.34
+     ]
+    },
+    "boosted trees": {
+     "gain": 58.59,
+     "lead": [
+      -0.1,
+      -2.52,
+      4.2
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      0.13,
+      -0.04,
+      0.28
+     ]
+    },
+    "support vectors": {
+     "gain": 59.82,
+     "lead": [
+      1.14,
+      -1.67,
+      4.06
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      0.14,
+      -0.02,
+      0.3
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 56.71,
+     "lead": [
+      -1.97,
+      -3.62,
+      -0.78
+     ],
+     "coach": 3.4,
+     "coach lead": [
+      -0.08,
+      -0.15,
+      -0.02
+     ]
+    },
+    "plain network": {
+     "gain": 58.49,
+     "lead": [
+      -0.19,
+      -1.89,
+      1.27
+     ],
+     "coach": 3.32,
+     "coach lead": [
+      -0.0,
+      -0.12,
+      0.12
+     ]
+    },
+    "transformer": {
+     "gain": 57.77,
+     "lead": [
+      -0.92,
+      -6.49,
+      2.25
+     ],
+     "coach": 3.45,
+     "coach lead": [
+      -0.13,
+      -0.27,
+      0.02
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -24.09,
+      -33.97,
+      -12.76
+     ],
+     "coach": 70.73,
+     "coach lead": [
+      0.24,
+      -1.79,
+      2.32
+     ]
+    },
+    "Weighted history": {
+     "gain": 21.91,
+     "lead": [
+      -2.18,
+      -6.05,
+      2.19
+     ],
+     "coach": 70.14,
+     "coach lead": [
+      -0.36,
+      -2.08,
+      1.31
+     ]
+    },
+    "GNN": {
+     "gain": 24.09,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 70.49,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 25.28,
+     "lead": [
+      1.19,
+      -0.29,
+      2.95
+     ],
+     "coach": 71.09,
+     "coach lead": [
+      0.6,
+      0.0,
+      1.79
+     ]
+    },
+    "boosted trees": {
+     "gain": 24.99,
+     "lead": [
+      0.91,
+      -1.81,
+      4.17
+     ],
+     "coach": 70.47,
+     "coach lead": [
+      -0.02,
+      -2.0,
+      2.1
+     ]
+    },
+    "support vectors": {
+     "gain": 12.63,
+     "lead": [
+      -11.46,
+      -17.35,
+      -5.92
+     ],
+     "coach": 67.16,
+     "coach lead": [
+      -3.33,
+      -6.01,
+      -0.65
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 23.53,
+     "lead": [
+      -0.55,
+      -2.54,
+      1.63
+     ],
+     "coach": 70.14,
+     "coach lead": [
+      -0.36,
+      -2.08,
+      1.31
+     ]
+    },
+    "plain network": {
+     "gain": 26.08,
+     "lead": [
+      2.0,
+      0.24,
+      4.12
+     ],
+     "coach": 70.67,
+     "coach lead": [
+      0.18,
+      -1.79,
+      2.14
+     ]
+    },
+    "transformer": {
+     "gain": 24.9,
+     "lead": [
+      0.81,
+      -0.3,
+      2.09
+     ],
+     "coach": 70.73,
+     "coach lead": [
+      0.24,
+      -1.79,
+      2.32
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -12.57,
+      -19.65,
+      -5.53
+     ],
+     "coach": 41.37,
+     "coach lead": [
+      2.83,
+      -1.04,
+      6.85
+     ]
+    },
+    "Weighted history": {
+     "gain": 10.19,
+     "lead": [
+      -2.38,
+      -5.31,
+      0.66
+     ],
+     "coach": 34.38,
+     "coach lead": [
+      -4.17,
+      -8.48,
+      0.0
+     ]
+    },
+    "GNN": {
+     "gain": 12.57,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 38.54,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 13.09,
+     "lead": [
+      0.52,
+      -1.22,
+      2.25
+     ],
+     "coach": 35.27,
+     "coach lead": [
+      -3.27,
+      -6.85,
+      -0.45
+     ]
+    },
+    "boosted trees": {
+     "gain": 12.97,
+     "lead": [
+      0.4,
+      -0.86,
+      2.03
+     ],
+     "coach": 36.16,
+     "coach lead": [
+      -2.38,
+      -5.8,
+      0.15
+     ]
+    },
+    "support vectors": {
+     "gain": 9.05,
+     "lead": [
+      -3.52,
+      -7.97,
+      0.47
+     ],
+     "coach": 39.06,
+     "coach lead": [
+      0.52,
+      -1.49,
+      2.9
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 12.16,
+     "lead": [
+      -0.41,
+      -2.12,
+      1.37
+     ],
+     "coach": 31.68,
+     "coach lead": [
+      -6.87,
+      -11.16,
+      -3.0
+     ]
+    },
+    "plain network": {
+     "gain": 13.69,
+     "lead": [
+      1.12,
+      -0.26,
+      2.64
+     ],
+     "coach": 37.4,
+     "coach lead": [
+      -1.14,
+      -3.79,
+      1.05
+     ]
+    },
+    "transformer": {
+     "gain": 12.04,
+     "lead": [
+      -0.53,
+      -2.72,
+      1.62
+     ],
+     "coach": 34.23,
+     "coach lead": [
+      -4.32,
+      -9.23,
+      0.6
+     ]
+    }
+   }
+  }
+ },
+ "correct": {
+  "all": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -25.81,
+      -31.32,
+      -19.68
+     ],
+     "coach": 3.69,
+     "coach lead": [
+      -0.54,
+      -0.7,
+      -0.37
+     ]
+    },
+    "Weighted history": {
+     "gain": 25.69,
+     "lead": [
+      -0.12,
+      -0.72,
+      0.54
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      -0.0,
+      -0.02,
+      0.02
+     ]
+    },
+    "GNN": {
+     "gain": 25.81,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 23.41,
+     "lead": [
+      -2.4,
+      -4.28,
+      -0.42
+     ],
+     "coach": 3.21,
+     "coach lead": [
+      -0.05,
+      -0.1,
+      -0.0
+     ]
+    },
+    "boosted trees": {
+     "gain": 24.82,
+     "lead": [
+      -0.99,
+      -1.99,
+      0.08
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      -0.03,
+      -0.06,
+      0.01
+     ]
+    },
+    "support vectors": {
+     "gain": 24.55,
+     "lead": [
+      -1.26,
+      -2.69,
+      0.17
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.04,
+      -0.07,
+      -0.0
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 25.05,
+     "lead": [
+      -0.76,
+      -1.72,
+      0.21
+     ],
+     "coach": 3.17,
+     "coach lead": [
+      -0.01,
+      -0.04,
+      0.02
+     ]
+    },
+    "plain network": {
+     "gain": 25.62,
+     "lead": [
+      -0.19,
+      -1.04,
+      0.59
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      -0.0,
+      -0.03,
+      0.02
+     ]
+    },
+    "transformer": {
+     "gain": 26.03,
+     "lead": [
+      0.22,
+      -1.24,
+      1.62
+     ],
+     "coach": 3.17,
+     "coach lead": [
+      -0.01,
+      -0.05,
+      0.03
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -7.77,
+      -9.88,
+      -5.67
+     ],
+     "coach": 68.78,
+     "coach lead": [
+      -0.13,
+      -0.95,
+      0.69
+     ]
+    },
+    "Weighted history": {
+     "gain": 6.99,
+     "lead": [
+      -0.78,
+      -1.38,
+      -0.15
+     ],
+     "coach": 68.87,
+     "coach lead": [
+      -0.04,
+      -0.47,
+      0.4
+     ]
+    },
+    "GNN": {
+     "gain": 7.77,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 68.91,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 7.77,
+     "lead": [
+      0.0,
+      -0.32,
+      0.32
+     ],
+     "coach": 68.88,
+     "coach lead": [
+      -0.03,
+      -0.43,
+      0.35
+     ]
+    },
+    "boosted trees": {
+     "gain": 7.99,
+     "lead": [
+      0.22,
+      -0.22,
+      0.65
+     ],
+     "coach": 68.59,
+     "coach lead": [
+      -0.32,
+      -0.76,
+      0.11
+     ]
+    },
+    "support vectors": {
+     "gain": 3.31,
+     "lead": [
+      -4.46,
+      -5.76,
+      -3.22
+     ],
+     "coach": 67.84,
+     "coach lead": [
+      -1.08,
+      -1.91,
+      -0.29
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 7.62,
+     "lead": [
+      -0.15,
+      -0.55,
+      0.27
+     ],
+     "coach": 68.68,
+     "coach lead": [
+      -0.23,
+      -0.67,
+      0.17
+     ]
+    },
+    "plain network": {
+     "gain": 8.02,
+     "lead": [
+      0.25,
+      -0.26,
+      0.78
+     ],
+     "coach": 68.63,
+     "coach lead": [
+      -0.29,
+      -0.96,
+      0.4
+     ]
+    },
+    "transformer": {
+     "gain": 8.09,
+     "lead": [
+      0.32,
+      -0.18,
+      0.82
+     ],
+     "coach": 68.77,
+     "coach lead": [
+      -0.14,
+      -0.64,
+      0.35
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -12.44,
+      -14.26,
+      -10.52
+     ],
+     "coach": 36.3,
+     "coach lead": [
+      -5.42,
+      -6.96,
+      -3.84
+     ]
+    },
+    "Weighted history": {
+     "gain": 12.1,
+     "lead": [
+      -0.34,
+      -0.86,
+      0.18
+     ],
+     "coach": 40.36,
+     "coach lead": [
+      -1.36,
+      -2.34,
+      -0.42
+     ]
+    },
+    "GNN": {
+     "gain": 12.44,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 41.72,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 12.7,
+     "lead": [
+      0.26,
+      -0.12,
+      0.64
+     ],
+     "coach": 40.84,
+     "coach lead": [
+      -0.88,
+      -1.79,
+      0.04
+     ]
+    },
+    "boosted trees": {
+     "gain": 12.55,
+     "lead": [
+      0.11,
+      -0.29,
+      0.51
+     ],
+     "coach": 40.65,
+     "coach lead": [
+      -1.06,
+      -2.03,
+      -0.14
+     ]
+    },
+    "support vectors": {
+     "gain": 5.13,
+     "lead": [
+      -7.31,
+      -8.88,
+      -5.74
+     ],
+     "coach": 40.03,
+     "coach lead": [
+      -1.69,
+      -2.94,
+      -0.45
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 12.22,
+     "lead": [
+      -0.22,
+      -0.65,
+      0.23
+     ],
+     "coach": 40.89,
+     "coach lead": [
+      -0.83,
+      -1.89,
+      0.22
+     ]
+    },
+    "plain network": {
+     "gain": 12.34,
+     "lead": [
+      -0.1,
+      -0.6,
+      0.4
+     ],
+     "coach": 41.08,
+     "coach lead": [
+      -0.63,
+      -1.61,
+      0.31
+     ]
+    },
+    "transformer": {
+     "gain": 12.5,
+     "lead": [
+      0.06,
+      -0.39,
+      0.5
+     ],
+     "coach": 40.86,
+     "coach lead": [
+      -0.86,
+      -1.73,
+      -0.01
+     ]
+    }
+   }
+  },
+  "groups 1-5": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -22.88,
+      -31.23,
+      -13.21
+     ],
+     "coach": 3.61,
+     "coach lead": [
+      -0.44,
+      -0.66,
+      -0.23
+     ]
+    },
+    "Weighted history": {
+     "gain": 23.35,
+     "lead": [
+      0.47,
+      -0.4,
+      1.46
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      0.01,
+      -0.02,
+      0.04
+     ]
+    },
+    "GNN": {
+     "gain": 22.88,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.17,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 21.68,
+     "lead": [
+      -1.2,
+      -4.11,
+      1.98
+     ],
+     "coach": 3.25,
+     "coach lead": [
+      -0.08,
+      -0.15,
+      -0.01
+     ]
+    },
+    "boosted trees": {
+     "gain": 21.84,
+     "lead": [
+      -1.03,
+      -2.76,
+      0.64
+     ],
+     "coach": 3.22,
+     "coach lead": [
+      -0.05,
+      -0.1,
+      -0.0
+     ]
+    },
+    "support vectors": {
+     "gain": 22.19,
+     "lead": [
+      -0.68,
+      -2.71,
+      1.39
+     ],
+     "coach": 3.2,
+     "coach lead": [
+      -0.04,
+      -0.09,
+      0.01
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 22.63,
+     "lead": [
+      -0.24,
+      -1.55,
+      1.09
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.02,
+      -0.05,
+      0.01
+     ]
+    },
+    "plain network": {
+     "gain": 22.47,
+     "lead": [
+      -0.41,
+      -1.95,
+      1.0
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      -0.01,
+      -0.05,
+      0.03
+     ]
+    },
+    "transformer": {
+     "gain": 24.2,
+     "lead": [
+      1.32,
+      -0.72,
+      3.33
+     ],
+     "coach": 3.17,
+     "coach lead": [
+      -0.01,
+      -0.06,
+      0.05
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -6.86,
+      -9.99,
+      -3.76
+     ],
+     "coach": 68.56,
+     "coach lead": [
+      -0.19,
+      -1.36,
+      0.92
+     ]
+    },
+    "Weighted history": {
+     "gain": 6.31,
+     "lead": [
+      -0.55,
+      -1.4,
+      0.38
+     ],
+     "coach": 68.29,
+     "coach lead": [
+      -0.46,
+      -1.08,
+      0.1
+     ]
+    },
+    "GNN": {
+     "gain": 6.86,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 68.75,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 6.83,
+     "lead": [
+      -0.04,
+      -0.55,
+      0.48
+     ],
+     "coach": 68.42,
+     "coach lead": [
+      -0.33,
+      -0.77,
+      0.07
+     ]
+    },
+    "boosted trees": {
+     "gain": 7.27,
+     "lead": [
+      0.41,
+      -0.17,
+      1.01
+     ],
+     "coach": 68.37,
+     "coach lead": [
+      -0.38,
+      -0.84,
+      0.04
+     ]
+    },
+    "support vectors": {
+     "gain": 2.16,
+     "lead": [
+      -4.7,
+      -6.49,
+      -2.98
+     ],
+     "coach": 66.9,
+     "coach lead": [
+      -1.85,
+      -3.02,
+      -0.74
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 6.84,
+     "lead": [
+      -0.02,
+      -0.62,
+      0.61
+     ],
+     "coach": 68.61,
+     "coach lead": [
+      -0.14,
+      -0.82,
+      0.54
+     ]
+    },
+    "plain network": {
+     "gain": 6.82,
+     "lead": [
+      -0.05,
+      -0.74,
+      0.67
+     ],
+     "coach": 67.74,
+     "coach lead": [
+      -1.01,
+      -2.01,
+      -0.05
+     ]
+    },
+    "transformer": {
+     "gain": 7.42,
+     "lead": [
+      0.56,
+      -0.18,
+      1.3
+     ],
+     "coach": 68.23,
+     "coach lead": [
+      -0.52,
+      -1.37,
+      0.31
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -12.94,
+      -15.58,
+      -10.2
+     ],
+     "coach": 37.58,
+     "coach lead": [
+      -4.84,
+      -7.26,
+      -2.49
+     ]
+    },
+    "Weighted history": {
+     "gain": 12.41,
+     "lead": [
+      -0.52,
+      -1.29,
+      0.28
+     ],
+     "coach": 41.54,
+     "coach lead": [
+      -0.88,
+      -2.47,
+      0.66
+     ]
+    },
+    "GNN": {
+     "gain": 12.94,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 42.43,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 12.89,
+     "lead": [
+      -0.04,
+      -0.58,
+      0.51
+     ],
+     "coach": 41.75,
+     "coach lead": [
+      -0.67,
+      -2.17,
+      0.79
+     ]
+    },
+    "boosted trees": {
+     "gain": 12.63,
+     "lead": [
+      -0.31,
+      -0.87,
+      0.29
+     ],
+     "coach": 41.87,
+     "coach lead": [
+      -0.55,
+      -1.98,
+      0.86
+     ]
+    },
+    "support vectors": {
+     "gain": 6.21,
+     "lead": [
+      -6.73,
+      -9.08,
+      -4.51
+     ],
+     "coach": 40.59,
+     "coach lead": [
+      -1.83,
+      -3.73,
+      0.07
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 12.64,
+     "lead": [
+      -0.3,
+      -0.93,
+      0.34
+     ],
+     "coach": 41.57,
+     "coach lead": [
+      -0.86,
+      -2.29,
+      0.58
+     ]
+    },
+    "plain network": {
+     "gain": 12.18,
+     "lead": [
+      -0.76,
+      -1.46,
+      -0.04
+     ],
+     "coach": 40.95,
+     "coach lead": [
+      -1.48,
+      -2.82,
+      -0.13
+     ]
+    },
+    "transformer": {
+     "gain": 12.8,
+     "lead": [
+      -0.13,
+      -0.81,
+      0.58
+     ],
+     "coach": 40.94,
+     "coach lead": [
+      -1.49,
+      -2.72,
+      -0.29
+     ]
+    }
+   }
+  },
+  "groups 6-10": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -28.55,
+      -35.63,
+      -20.46
+     ],
+     "coach": 3.77,
+     "coach lead": [
+      -0.63,
+      -0.86,
+      -0.4
+     ]
+    },
+    "Weighted history": {
+     "gain": 27.87,
+     "lead": [
+      -0.68,
+      -1.53,
+      0.23
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      -0.01,
+      -0.04,
+      0.02
+     ]
+    },
+    "GNN": {
+     "gain": 28.55,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 25.02,
+     "lead": [
+      -3.52,
+      -5.93,
+      -1.07
+     ],
+     "coach": 3.18,
+     "coach lead": [
+      -0.03,
+      -0.1,
+      0.04
+     ]
+    },
+    "boosted trees": {
+     "gain": 27.59,
+     "lead": [
+      -0.96,
+      -2.23,
+      0.43
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      -0.0,
+      -0.05,
+      0.04
+     ]
+    },
+    "support vectors": {
+     "gain": 26.74,
+     "lead": [
+      -1.81,
+      -3.86,
+      0.19
+     ],
+     "coach": 3.19,
+     "coach lead": [
+      -0.04,
+      -0.09,
+      0.02
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 27.3,
+     "lead": [
+      -1.24,
+      -2.66,
+      0.25
+     ],
+     "coach": 3.15,
+     "coach lead": [
+      -0.0,
+      -0.04,
+      0.04
+     ]
+    },
+    "plain network": {
+     "gain": 28.56,
+     "lead": [
+      0.01,
+      -0.89,
+      0.89
+     ],
+     "coach": 3.14,
+     "coach lead": [
+      0.0,
+      -0.03,
+      0.03
+     ]
+    },
+    "transformer": {
+     "gain": 27.74,
+     "lead": [
+      -0.81,
+      -2.78,
+      1.18
+     ],
+     "coach": 3.16,
+     "coach lead": [
+      -0.01,
+      -0.07,
+      0.05
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -8.68,
+      -11.67,
+      -5.83
+     ],
+     "coach": 69.01,
+     "coach lead": [
+      -0.07,
+      -1.21,
+      1.06
+     ]
+    },
+    "Weighted history": {
+     "gain": 7.66,
+     "lead": [
+      -1.02,
+      -1.89,
+      -0.18
+     ],
+     "coach": 69.45,
+     "coach lead": [
+      0.38,
+      -0.24,
+      1.0
+     ]
+    },
+    "GNN": {
+     "gain": 8.68,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 69.07,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 8.72,
+     "lead": [
+      0.04,
+      -0.36,
+      0.45
+     ],
+     "coach": 69.34,
+     "coach lead": [
+      0.27,
+      -0.39,
+      0.91
+     ]
+    },
+    "boosted trees": {
+     "gain": 8.71,
+     "lead": [
+      0.03,
+      -0.62,
+      0.69
+     ],
+     "coach": 68.81,
+     "coach lead": [
+      -0.27,
+      -1.05,
+      0.45
+     ]
+    },
+    "support vectors": {
+     "gain": 4.47,
+     "lead": [
+      -4.21,
+      -6.1,
+      -2.39
+     ],
+     "coach": 68.77,
+     "coach lead": [
+      -0.3,
+      -1.49,
+      0.85
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 8.41,
+     "lead": [
+      -0.27,
+      -0.83,
+      0.26
+     ],
+     "coach": 68.75,
+     "coach lead": [
+      -0.32,
+      -0.84,
+      0.17
+     ]
+    },
+    "plain network": {
+     "gain": 9.24,
+     "lead": [
+      0.56,
+      -0.23,
+      1.34
+     ],
+     "coach": 69.51,
+     "coach lead": [
+      0.44,
+      -0.53,
+      1.33
+     ]
+    },
+    "transformer": {
+     "gain": 8.76,
+     "lead": [
+      0.08,
+      -0.58,
+      0.75
+     ],
+     "coach": 69.31,
+     "coach lead": [
+      0.24,
+      -0.35,
+      0.82
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -11.97,
+      -14.69,
+      -9.24
+     ],
+     "coach": 35.01,
+     "coach lead": [
+      -5.99,
+      -8.09,
+      -3.94
+     ]
+    },
+    "Weighted history": {
+     "gain": 11.8,
+     "lead": [
+      -0.17,
+      -0.86,
+      0.56
+     ],
+     "coach": 39.17,
+     "coach lead": [
+      -1.83,
+      -2.95,
+      -0.76
+     ]
+    },
+    "GNN": {
+     "gain": 11.97,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 41.0,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 12.52,
+     "lead": [
+      0.55,
+      0.03,
+      1.1
+     ],
+     "coach": 39.92,
+     "coach lead": [
+      -1.08,
+      -2.12,
+      -0.01
+     ]
+    },
+    "boosted trees": {
+     "gain": 12.47,
+     "lead": [
+      0.5,
+      -0.06,
+      1.08
+     ],
+     "coach": 39.43,
+     "coach lead": [
+      -1.57,
+      -2.79,
+      -0.42
+     ]
+    },
+    "support vectors": {
+     "gain": 4.11,
+     "lead": [
+      -7.86,
+      -10.14,
+      -5.71
+     ],
+     "coach": 39.46,
+     "coach lead": [
+      -1.54,
+      -3.1,
+      -0.02
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 11.83,
+     "lead": [
+      -0.14,
+      -0.74,
+      0.48
+     ],
+     "coach": 40.2,
+     "coach lead": [
+      -0.8,
+      -2.22,
+      0.67
+     ]
+    },
+    "plain network": {
+     "gain": 12.5,
+     "lead": [
+      0.53,
+      -0.13,
+      1.19
+     ],
+     "coach": 41.21,
+     "coach lead": [
+      0.21,
+      -1.14,
+      1.53
+     ]
+    },
+    "transformer": {
+     "gain": 12.21,
+     "lead": [
+      0.24,
+      -0.3,
+      0.81
+     ],
+     "coach": 40.78,
+     "coach lead": [
+      -0.22,
+      -1.35,
+      0.91
+     ]
+    }
+   }
+  },
+  "2016/17": {
+   "team_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -59.56,
+      -71.18,
+      -40.77
+     ],
+     "coach": 5.06,
+     "coach lead": [
+      -1.73,
+      -2.84,
+      -0.64
+     ]
+    },
+    "Weighted history": {
+     "gain": 59.16,
+     "lead": [
+      -0.4,
+      -2.82,
+      4.05
+     ],
+     "coach": 3.25,
+     "coach lead": [
+      0.08,
+      -0.11,
+      0.26
+     ]
+    },
+    "GNN": {
+     "gain": 59.56,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 3.33,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 60.61,
+     "lead": [
+      1.04,
+      -4.02,
+      7.96
+     ],
+     "coach": 3.13,
+     "coach lead": [
+      0.21,
+      -0.08,
+      0.45
+     ]
+    },
+    "boosted trees": {
+     "gain": 58.93,
+     "lead": [
+      -0.63,
+      -2.92,
+      3.43
+     ],
+     "coach": 3.28,
+     "coach lead": [
+      0.05,
+      -0.12,
+      0.22
+     ]
+    },
+    "support vectors": {
+     "gain": 59.68,
+     "lead": [
+      0.12,
+      -2.66,
+      3.12
+     ],
+     "coach": 3.29,
+     "coach lead": [
+      0.05,
+      -0.13,
+      0.21
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 58.2,
+     "lead": [
+      -1.36,
+      -2.57,
+      -0.41
+     ],
+     "coach": 3.41,
+     "coach lead": [
+      -0.08,
+      -0.14,
+      -0.02
+     ]
+    },
+    "plain network": {
+     "gain": 59.14,
+     "lead": [
+      -0.42,
+      -2.2,
+      1.06
+     ],
+     "coach": 3.33,
+     "coach lead": [
+      0.0,
+      -0.11,
+      0.12
+     ]
+    },
+    "transformer": {
+     "gain": 58.88,
+     "lead": [
+      -0.68,
+      -6.08,
+      2.4
+     ],
+     "coach": 3.43,
+     "coach lead": [
+      -0.1,
+      -0.25,
+      0.05
+     ]
+    }
+   },
+   "zone_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -26.08,
+      -36.18,
+      -14.27
+     ],
+     "coach": 67.56,
+     "coach lead": [
+      -2.34,
+      -5.42,
+      0.77
+     ]
+    },
+    "Weighted history": {
+     "gain": 23.8,
+     "lead": [
+      -2.28,
+      -6.08,
+      2.14
+     ],
+     "coach": 70.73,
+     "coach lead": [
+      0.83,
+      -1.19,
+      2.92
+     ]
+    },
+    "GNN": {
+     "gain": 26.08,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 69.9,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 27.17,
+     "lead": [
+      1.09,
+      -0.57,
+      3.12
+     ],
+     "coach": 71.62,
+     "coach lead": [
+      1.73,
+      0.3,
+      3.51
+     ]
+    },
+    "boosted trees": {
+     "gain": 25.83,
+     "lead": [
+      -0.25,
+      -3.28,
+      3.46
+     ],
+     "coach": 70.47,
+     "coach lead": [
+      0.58,
+      -1.61,
+      2.8
+     ]
+    },
+    "support vectors": {
+     "gain": 14.47,
+     "lead": [
+      -11.61,
+      -18.11,
+      -5.67
+     ],
+     "coach": 66.33,
+     "coach lead": [
+      -3.57,
+      -6.73,
+      -0.6
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 25.37,
+     "lead": [
+      -0.72,
+      -2.64,
+      1.43
+     ],
+     "coach": 70.14,
+     "coach lead": [
+      0.24,
+      -1.31,
+      1.9
+     ]
+    },
+    "plain network": {
+     "gain": 27.4,
+     "lead": [
+      1.32,
+      -0.46,
+      3.41
+     ],
+     "coach": 69.54,
+     "coach lead": [
+      -0.36,
+      -2.86,
+      2.14
+     ]
+    },
+    "transformer": {
+     "gain": 26.67,
+     "lead": [
+      0.58,
+      -0.56,
+      1.89
+     ],
+     "coach": 71.03,
+     "coach lead": [
+      1.13,
+      -0.89,
+      3.27
+     ]
+    }
+   },
+   "pos_box": {
+    "formation": {
+     "gain": 0.0,
+     "lead": [
+      -19.79,
+      -28.78,
+      -9.66
+     ],
+     "coach": 52.26,
+     "coach lead": [
+      -1.15,
+      -5.13,
+      2.61
+     ]
+    },
+    "Weighted history": {
+     "gain": 18.56,
+     "lead": [
+      -1.24,
+      -4.64,
+      2.68
+     ],
+     "coach": 52.52,
+     "coach lead": [
+      -0.89,
+      -3.57,
+      1.71
+     ]
+    },
+    "GNN": {
+     "gain": 19.79,
+     "lead": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "coach": 53.42,
+     "coach lead": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "random forest": {
+     "gain": 20.31,
+     "lead": [
+      0.52,
+      -0.94,
+      2.18
+     ],
+     "coach": 51.63,
+     "coach lead": [
+      -1.79,
+      -5.28,
+      1.67
+     ]
+    },
+    "boosted trees": {
+     "gain": 19.72,
+     "lead": [
+      -0.07,
+      -1.89,
+      2.0
+     ],
+     "coach": 52.08,
+     "coach lead": [
+      -1.34,
+      -5.21,
+      2.08
+     ]
+    },
+    "support vectors": {
+     "gain": 8.28,
+     "lead": [
+      -11.52,
+      -17.07,
+      -6.16
+     ],
+     "coach": 49.27,
+     "coach lead": [
+      -4.15,
+      -9.32,
+      1.05
+     ]
+    },
+    "nearest neighbours": {
+     "gain": 20.21,
+     "lead": [
+      0.42,
+      -1.74,
+      2.88
+     ],
+     "coach": 51.63,
+     "coach lead": [
+      -1.79,
+      -5.28,
+      1.67
+     ]
+    },
+    "plain network": {
+     "gain": 21.07,
+     "lead": [
+      1.28,
+      -0.18,
+      2.82
+     ],
+     "coach": 53.42,
+     "coach lead": [
+      0.0,
+      -3.09,
+      3.05
+     ]
+    },
+    "transformer": {
+     "gain": 20.27,
+     "lead": [
+      0.48,
+      -1.66,
+      2.79
+     ],
+     "coach": 54.31,
+     "coach lead": [
+      0.89,
+      -1.71,
+      3.46
+     ]
+    }
+   }
+  }
+ },
+ "decision": {
+  "team_box": {
+   "challenger": "transformer",
+   "clearly better in groups 6-10": false,
+   "coach's measure no worse": false,
+   "not worse in 2016/17": false,
+   "use": "GNN"
+  },
+  "zone_box": {
+   "challenger": "transformer",
+   "clearly better in groups 6-10": false,
+   "coach's measure no worse": true,
+   "not worse in 2016/17": true,
+   "use": "GNN"
+  },
+  "pos_box": {
+   "challenger": "boosted trees",
+   "clearly better in groups 6-10": false,
+   "coach's measure no worse": false,
+   "not worse in 2016/17": true,
+   "use": "GNN"
+  }
+ }
+}

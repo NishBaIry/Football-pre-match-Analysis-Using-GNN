@@ -4,6 +4,78 @@ Simple explanations of how the harder features actually work, and what the numbe
 
 ---
 
+## Game Plan — Pre-Match Prediction
+
+**The question it answers:** "We play this team next. How dangerous will they be, where will it come from, and who will supply it?"
+
+It is the only tab that **predicts**. The others describe the 2015/16 season.
+
+### What it predicts
+
+Everything is counted in **passes into the box**: completed passes from outside the penalty area to inside it.
+
+| On screen | Meaning | From |
+|---|---|---|
+| Expected passes into the box | How many each team should manage in this match | GNN |
+| Coloured zones | How many start in each zone, compared with an average La Liga side | GNN |
+| Most likely to play those passes | The two positions expected to supply the most | GNN |
+| Links that made the most open-play shots | **Not a prediction.** Counted from the season | Season count |
+
+### How a prediction is made
+
+1. Take every 2015/16 match of the attacking team, and every match of the team defending against them.
+2. Average them, counting matches in the same formation and at the same venue more. The weights are **learned** from 1,517 matches in four leagues.
+3. A **GNN** corrects that average. It reads both teams' passing networks: 25 positions, 12 zones and the links between them. All three predictions come from this one model.
+
+It runs when you pick the teams, so changing a team, formation or venue gives a new prediction.
+
+### How good is it?
+
+Every La Liga 2015/16 match was hidden once and predicted from the rest (760 predictions):
+
+| Question | Always naming the usual | The model |
+|---|---|---|
+| Average miss on passes into the box | 3.9 | **3.2** |
+| Picks the team with more | – | **76%** |
+| Zones called "more than usual" that really were | 47% of all zones are | **66%** |
+| Top 2 positions, formation guessed | 27% | **31%** |
+| Top 2 positions, formation known | 37% | **42%** |
+
+The season averages include matches played after the hidden one. A stricter test on 28 Barcelona matches from 2016/17 used 2015/16 only: an average miss of 3.3 against 5.3, but no clear gain on the two positions unless the formation was known.
+
+### Why a GNN?
+
+Random forest, boosted trees, support vectors, nearest neighbours, a plain neural network and a transformer were put through the same test (`experiments/other_models.py`). None clearly beat the GNN, so it stayed.
+
+It isn't far ahead either: the best of them finish within a fraction of a point of it, and a simple regression scored about the same. So better **information** should matter more than a better algorithm.
+
+### One-liner
+
+> **It predicts how many passes into the box each team will manage, where they start and who plays them, from both teams' whole season.**
+
+---
+
+## Scout Report — Players to Watch
+
+**The question it answers:** "Who scores, who creates and who moves the ball forward for this team?"
+
+It shows **facts from 2015/16**, not predictions, for the matches a team started in the chosen formation. Everything is counted for the **player** who did it, not for the position.
+
+| On screen | What is counted |
+|---|---|
+| Main scorers | Goals, shots and xG, leaving out penalties. Ranked by goals + xG |
+| Main creators | Passes that led straight to a shot, set pieces included |
+| Build-up players | Completed open-play passes that took the ball at least a quarter closer to goal. Goalkeepers are left out, because their long kicks aren't build-up |
+| How they attack | Shots, passes into the box, share of the passes and pass length per match, next to the La Liga average |
+
+On the pitch, the circle's colour is a player's first role and each extra ring is another one.
+
+It used to show a Possession / Counter / Defensive label from an earlier GNN. That was removed because it said "Possession" for 19 of the 20 teams in their most-used formation, so it told a coach very little.
+
+The counting is in `dashboard/scouting.py`.
+
+---
+
 ## Feature 3 — Dominance Comparison (Your Team vs Opponent)
 
 **The question it answers:** "If my team attacks into a given patch of the pitch, is that the opponent's strong side or their weak side?"
@@ -21,9 +93,9 @@ And each edge weight is that link's **passes per minute** (the normalized pass f
 ### The two strengths per zone
 
 - `a` = **Your team's** summed edge weights in that zone (un-mirrored).
-- `b` = **The opponent's** summed edge weights, but **mirrored** horizontally (`x → 120 - x`).
+- `b` = **The opponent's** summed edge weights, but **turned around** (`x → 120 - x`, `y → 80 - y`).
 
-Why mirror the opponent? Both teams' networks are drawn attacking left→right in their own frame. Flipping the opponent lines up **their attack with your defense** — so overlaying the two answers "where I attack, is that their strong or weak side?"
+Why turn the opponent around? Both teams' networks are drawn attacking left→right in their own frame. Turning the opponent lines up **their attack with your defense**, and their right winger with your left back — so overlaying the two answers "where I attack, is that their strong or weak side?"
 
 ### The 1.2 — what it really compares
 
@@ -48,115 +120,3 @@ Without it, winning a zone by a single pass would flip it hard green or red — 
 ### One-liner
 
 > **1.2 is a ratio between the two teams' per-zone passing volumes, requiring a 20% edge to declare a winner — not a percentage of any pitch total.**
-
----
-
-## Feature 4 — Counter-Press Window Detector
-
-**The question it answers:** "After I lose the ball to the opponent, in which zones are they slowest to get organized — so where should I immediately press to win it straight back?"
-
-### The metric: "settle time"
-
-For each opponent possession, settle time is:
-
-```
-settle = first successful pass time − ball-won time
-```
-
-That's the gap between:
-- **start** — the moment they *win the ball back* (first event of the possession), and
-- **first successful pass** — their first *completed* pass in that possession.
-
-So it is **not** "time to progress the ball up the pitch." It's **"how many seconds after regaining the ball until they play their first clean pass"** — i.e. how long they take to **settle and secure** possession. Instant safe pass = low settle time. Dwelling, dribbling, or fumbling before the first pass = high settle time.
-
-### The press logic (and why it's counter-intuitive)
-
-You press where they're **slow**, not where they're smooth:
-
-```
-avg ≥ median × 1.12  →  "press"    # SLOW to settle here = vulnerable
-avg ≤ median × 0.88  →  "avoid"    # FAST to settle here = don't bother
-else                 →  "neutral"
-```
-
-- **Press where they're SLOW** (high settle). A slow first pass means they're fumbling to get organized after the turnover — that's the window to swarm them and win it back.
-- **Avoid where they're FAST** (low settle). If they play out cleanly and quickly there, pressing just gets bypassed and pulls your shape apart.
-
-### "Slow" is relative to the team itself
-
-The threshold uses `median × 1.12`, where `median` is **that team's own median across its zones** — not a league-wide constant. So "slow" is judged against the team's own baseline: a possession side's 4s and a counter-attacking side's 2s can each be "slow *for them*." The press map shows the weak spots **in that specific team's** recovery habit, not who's slow in absolute terms.
-
-### One-liner
-
-> **The metric is the time a team takes to make its first clean pass after winning the ball back, per pitch zone — and you press in the zones where that time is unusually *long for them*, because that's where their recovery is shakiest.**
-
----
-
-## The GNN — What It Is and How It Learns
-
-**The question it answers:** "Given a team's passing shape, what *style* do they play — Possession, Counter, or Defensive?" The GNN looks at the whole passing network and outputs one of those three labels.
-
-
-
-### What a "graph" is here
-
-Each team's formation becomes a small graph:
-
-- **11 nodes** — one per position on the pitch (goalkeeper, right-back, defensive mid, striker, …). Not per player — **per position**, so a model trained on 2012 Barcelona still works on 2024 Leverkusen.
-- **Edges** — a link between two positions, weighted by **passes per minute** between them. Thick edge = those two positions combine constantly.
-gi
-### The 28 numbers on each node (the features used for training)
-
-Every one of the 11 nodes carries a **28-dimensional feature vector** — a list of 28 numbers describing that position:
-
-| Part | Size | What it is |
-|---|---|---|
-| Position one-hot | 25 | Which position this is (StatsBomb IDs 1–25). Exactly one of the 25 slots is a `1`, the rest `0` — it's how the node says "I'm the left-back." |
-| Pass completion rate | 1 | Share of this position's passes that are completed. |
-| Average touch zone | 1 | Where on the pitch this position touches the ball: `0` = defensive third, `0.5` = middle, `1` = attacking third. |
-| Average pass length | 1 | How long this position's passes are (in meters, normalized as `length / 50`). |
-
-**Why average pass length is in there:** the *Counter* style is literally defined by long passes. Without this feature the model kept confusing Counter with Defensive (both are low-pass-volume styles). Adding it gave the model the one clue that separates them.
-
-The **edge weights (passes/minute) are fed into the network too** — they're not just decoration. An unweighted position graph looks nearly identical for every team; the pass volumes are what actually carry a team's tactical fingerprint.
-
-### What "message passing" means (the 2 layers)
-
-A GNN learns by letting each node **talk to its neighbors** and blend in what they say. One "layer" = one round of this. We do it **twice**.
-
-Think of each node as holding a vector of numbers (its current "understanding of itself"). One layer of message passing does, for every node:
-
-1. **Gather** — look at every neighboring node it's connected to.
-2. **Weight** — scale each neighbor's contribution by the **edge weight** (passes/minute). A position you pass to constantly influences you more than one you barely connect with.
-3. **Combine** — add up those weighted neighbor vectors together with the node's own vector.
-4. **Transform** — push the result through a small learned formula (a matrix multiply + a `ReLU`, which just zeros out negatives), producing the node's **new** vector.
-
-After **layer 1**, every node's vector reflects itself **plus its direct passing partners.** After **layer 2**, because its neighbors already absorbed *their* neighbors in layer 1, each node now reflects a **two-pass-wide neighborhood** — the local structure around it. Two layers is enough to capture "who feeds whom, and who feeds them" without the whole graph blurring into mush.
-
-Between and after the layers we apply **Dropout (0.3)** — during training it randomly ignores 30% of the numbers each pass, which stops the model from over-relying on any single quirk (a regularizer that helps it generalize).
-
-### From 11 nodes to one team label
-
-After the two message-passing layers, we have 11 refined node vectors. To label the *whole team* we:
-
-1. **Global mean pool** — average all 11 node vectors into a single vector for the team. (This is also why the model handles any formation: whether it's 11 nodes in a 4-3-3 or a 3-5-2, averaging always yields one team vector.)
-2. **Linear classifier** — a final learned formula turns that team vector into **3 scores**, one per style. The highest score wins → Possession / Counter / Defensive.
-
-### What is actually "updating" during training — the weights
-
-The **weights** are the numbers inside those "learned formulas" — the matrices in the two `GraphConv` layers and the final `Linear` classifier. They start as **random numbers**, so at first the model guesses nonsense. Training fixes them, over and over:
-
-1. **Forward pass** — run a team's graph through the network; it outputs 3 style scores.
-2. **Loss** — compare the predicted style to the *true* style label. The gap is a single number called the **loss** (via weighted cross-entropy — "weighted" so the rare Defensive class isn't ignored).
-3. **Backward pass (backpropagation)** — the math works out, for **each individual weight**, "if I nudge you up a little, does the loss go up or down, and by how much?" That's the gradient.
-4. **Update** — the optimizer (**Adam**) nudges every weight a small step in the direction that *reduces* the loss.
-
-Repeat across all the training graphs, many times (each full sweep = one **epoch**). Each pass, the weights drift toward values that make the network's predictions match reality. **That drifting of the weight numbers, driven by the loss gradient, is "learning."** The final frozen weights are saved to `best_model.pt`.
-
-### Why we stop at the *best* checkpoint, not the last
-
-We don't keep the model from the final epoch — we keep the one that scored best on the **validation set**, judged by **macro-F1** (an average that weights all 3 styles equally). On our imbalanced data, plain accuracy would reward a lazy model that always predicts the common class and never says "Defensive." Macro-F1 forces it to get the rare class right too — that's what lifted Defensive from a useless 0.00 to ~0.86.
-
-### One-liner
-
-> **The GNN turns a team into an 11-position passing graph, lets each position blend in its passing partners twice (message passing, scaled by passes-per-minute), averages the result into one team vector, and reads off a style — and "training" just means repeatedly nudging the network's internal weight numbers to shrink the gap between its guessed style and the true one.**

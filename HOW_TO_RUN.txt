@@ -12,20 +12,35 @@ cd <repo-folder>
 -----------------------
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install fastapi "uvicorn[standard]" networkx
+pip install -r requirements.txt
 
 3. Run the backend
 ------------------
-uvicorn phase2.dashboard.main:app --reload
+uvicorn dashboard.main:app --reload
 
 4. Open the frontend
 --------------------
 http://localhost:8000
 
-Done. No training, no database, no extra setup.
-The trained model and all precomputed data are already in the repo.
+Every tab except Game Plan works right away: their data is already in the repo.
+
+5. Turn on the Game Plan tab (once)
+-----------------------------------
+Its trained model is in the repo, but it also needs every team's match graphs,
+which are too large to include. Build them from StatsBomb's free data:
+git clone --depth 1 https://github.com/statsbomb/open-data.git
+python -m preprocessing.build_match_graphs      -> writes processed/match_graphs.pkl
+Then press "Try again" in the tab. No training needed.
+
+---
+Changing the frontend (only needed if you edit the React code)
+- Source is in dashboard/frontend. Needs Node 20.19+ (or 22.12+) with corepack.
+- cd dashboard/frontend
+- corepack pnpm install
+- corepack pnpm build      -> writes to dashboard/static, then refresh the page
+- corepack pnpm dev        -> live reload, while uvicorn is running on port 8000
 
 ---
 Troubleshooting
-- Run uvicorn from the project root (the folder containing phase2/)
+- Run uvicorn from the project root (the folder containing dashboard/)
 - Port in use? Add --port 8001 and open http://localhost:8001

@@ -1,0 +1,3365 @@
+{
+ "examples": 760,
+ "matches": 380,
+ "questions": {
+  "where to press": {
+   "guessed": {
+    "The usual places": [
+     74.29,
+     72.99,
+     75.57
+    ],
+    "Season averages": [
+     74.95,
+     73.7,
+     76.18
+    ],
+    "Weighted history": [
+     75.24,
+     74.04,
+     76.5
+    ],
+    "GNN": [
+     75.36,
+     74.13,
+     76.58
+    ],
+    "perfect model": 77.86,
+    "minus usual": {
+     "Season averages": [
+      0.66,
+      -0.2,
+      1.54
+     ],
+     "Weighted history": [
+      0.94,
+      -0.02,
+      1.92
+     ],
+     "GNN": [
+      1.07,
+      0.15,
+      1.98
+     ]
+    }
+   },
+   "correct": {
+    "The usual places": [
+     74.29,
+     72.99,
+     75.57
+    ],
+    "Season averages": [
+     74.95,
+     73.7,
+     76.18
+    ],
+    "Weighted history": [
+     75.03,
+     73.79,
+     76.31
+    ],
+    "GNN": [
+     75.25,
+     74.01,
+     76.49
+    ],
+    "perfect model": 77.22,
+    "minus usual": {
+     "Season averages": [
+      0.66,
+      -0.2,
+      1.54
+     ],
+     "Weighted history": [
+      0.74,
+      -0.23,
+      1.72
+     ],
+     "GNN": [
+      0.96,
+      0.02,
+      1.91
+     ]
+    }
+   }
+  },
+  "who to press": {
+   "guessed": {
+    "The usual places": [
+     44.55,
+     42.23,
+     46.93
+    ],
+    "Season averages": [
+     45.55,
+     43.08,
+     48.05
+    ],
+    "Weighted history": [
+     45.72,
+     43.36,
+     48.14
+    ],
+    "GNN": [
+     45.56,
+     43.21,
+     48.01
+    ],
+    "Dashboard now": [
+     7.55,
+     6.54,
+     8.57
+    ],
+    "perfect model": 83.02,
+    "minus usual": {
+     "Season averages": [
+      1.0,
+      0.04,
+      2.0
+     ],
+     "Weighted history": [
+      1.18,
+      0.08,
+      2.32
+     ],
+     "GNN": [
+      1.01,
+      -0.08,
+      2.12
+     ],
+     "Dashboard now": [
+      -37.0,
+      -39.7,
+      -34.41
+     ]
+    }
+   },
+   "correct": {
+    "The usual places": [
+     60.49,
+     58.84,
+     62.15
+    ],
+    "Season averages": [
+     60.55,
+     58.69,
+     62.5
+    ],
+    "Weighted history": [
+     62.24,
+     60.49,
+     64.04
+    ],
+    "GNN": [
+     61.21,
+     59.48,
+     62.96
+    ],
+    "perfect model": 79.83,
+    "minus usual": {
+     "Season averages": [
+      0.06,
+      -1.29,
+      1.39
+     ],
+     "Weighted history": [
+      1.75,
+      0.74,
+      2.76
+     ],
+     "GNN": [
+      0.72,
+      -0.3,
+      1.78
+     ]
+    }
+   }
+  },
+  "where the danger is": {
+   "guessed": {
+    "The usual places": [
+     68.73,
+     67.41,
+     70.05
+    ],
+    "Season averages": [
+     68.63,
+     67.32,
+     69.96
+    ],
+    "Weighted history": [
+     68.59,
+     67.27,
+     69.93
+    ],
+    "GNN": [
+     68.61,
+     67.3,
+     69.95
+    ],
+    "perfect model": 68.63,
+    "minus usual": {
+     "Season averages": [
+      -0.1,
+      -0.71,
+      0.53
+     ],
+     "Weighted history": [
+      -0.14,
+      -0.86,
+      0.6
+     ],
+     "GNN": [
+      -0.12,
+      -0.92,
+      0.7
+     ]
+    }
+   },
+   "correct": {
+    "The usual places": [
+     68.73,
+     67.41,
+     70.05
+    ],
+    "Season averages": [
+     68.63,
+     67.32,
+     69.96
+    ],
+    "Weighted history": [
+     68.87,
+     67.55,
+     70.22
+    ],
+    "GNN": [
+     68.91,
+     67.57,
+     70.26
+    ],
+    "perfect model": 68.74,
+    "minus usual": {
+     "Season averages": [
+      -0.1,
+      -0.71,
+      0.53
+     ],
+     "Weighted history": [
+      0.14,
+      -0.57,
+      0.89
+     ],
+     "GNN": [
+      0.18,
+      -0.64,
+      1.0
+     ]
+    }
+   }
+  },
+  "who to stop": {
+   "guessed": {
+    "The usual places": [
+     26.67,
+     24.75,
+     28.68
+    ],
+    "Season averages": [
+     30.69,
+     28.59,
+     32.8
+    ],
+    "Weighted history": [
+     29.35,
+     27.37,
+     31.45
+    ],
+    "GNN": [
+     30.73,
+     28.76,
+     32.79
+    ],
+    "Dashboard now": [
+     15.38,
+     13.83,
+     16.99
+    ],
+    "perfect model": 48.28,
+    "minus usual": {
+     "Season averages": [
+      4.02,
+      2.23,
+      5.83
+     ],
+     "Weighted history": [
+      2.68,
+      0.63,
+      4.62
+     ],
+     "GNN": [
+      4.06,
+      2.16,
+      5.89
+     ],
+     "Dashboard now": [
+      -11.29,
+      -13.45,
+      -9.16
+     ]
+    }
+   },
+   "correct": {
+    "The usual places": [
+     37.28,
+     35.36,
+     39.27
+    ],
+    "Season averages": [
+     40.07,
+     38.0,
+     42.21
+    ],
+    "Weighted history": [
+     40.36,
+     38.42,
+     42.33
+    ],
+    "GNN": [
+     41.72,
+     39.8,
+     43.62
+    ],
+    "perfect model": 48.16,
+    "minus usual": {
+     "Season averages": [
+      2.79,
+      0.66,
+      4.96
+     ],
+     "Weighted history": [
+      3.08,
+      1.34,
+      4.75
+     ],
+     "GNN": [
+      4.44,
+      2.94,
+      5.9
+     ]
+    }
+   }
+  }
+ },
+ "box entries": {
+  "guessed": {
+   "The usual places": {
+    "miss": [
+     3.88,
+     3.67,
+     4.11
+    ],
+    "better than usual by": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "within 3": [
+     45.92,
+     42.37,
+     49.34
+    ],
+    "bias": 0.0
+   },
+   "Season averages": {
+    "miss": [
+     3.41,
+     3.23,
+     3.61
+    ],
+    "better than usual by": [
+     0.47,
+     0.37,
+     0.58
+    ],
+    "within 3": [
+     51.32,
+     47.76,
+     54.87
+    ],
+    "bias": 0.01,
+    "correlation": 0.53,
+    "picks the team with more": [
+     70.6,
+     65.84,
+     75.07
+    ],
+    "predicted / actual, five groups": [
+     [
+      8.1,
+      7.1
+     ],
+     [
+      9.0,
+      8.4
+     ],
+     [
+      9.6,
+      9.2
+     ],
+     [
+      10.4,
+      10.5
+     ],
+     [
+      12.2,
+      14.2
+     ]
+    ]
+   },
+   "Weighted history": {
+    "miss": [
+     3.16,
+     2.99,
+     3.34
+    ],
+    "better than usual by": [
+     0.72,
+     0.55,
+     0.9
+    ],
+    "within 3": [
+     54.61,
+     50.92,
+     58.03
+    ],
+    "bias": 0.1,
+    "correlation": 0.58,
+    "picks the team with more": [
+     75.82,
+     71.39,
+     80.11
+    ],
+    "predicted / actual, five groups": [
+     [
+      6.8,
+      6.5
+     ],
+     [
+      8.2,
+      8.2
+     ],
+     [
+      9.5,
+      9.1
+     ],
+     [
+      11.0,
+      11.0
+     ],
+     [
+      14.3,
+      14.5
+     ]
+    ]
+   },
+   "GNN": {
+    "miss": [
+     3.16,
+     2.99,
+     3.34
+    ],
+    "better than usual by": [
+     0.72,
+     0.54,
+     0.91
+    ],
+    "within 3": [
+     54.74,
+     51.05,
+     58.16
+    ],
+    "bias": 0.07,
+    "correlation": 0.58,
+    "picks the team with more": [
+     75.82,
+     71.47,
+     80.16
+    ],
+    "predicted / actual, five groups": [
+     [
+      6.6,
+      6.5
+     ],
+     [
+      8.1,
+      8.4
+     ],
+     [
+      9.4,
+      9.1
+     ],
+     [
+      10.9,
+      10.7
+     ],
+     [
+      14.6,
+      14.6
+     ]
+    ]
+   },
+   "perfect model": {
+    "miss": 2.46
+   }
+  },
+  "correct": {
+   "The usual places": {
+    "miss": [
+     3.88,
+     3.67,
+     4.11
+    ],
+    "better than usual by": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "within 3": [
+     45.92,
+     42.37,
+     49.34
+    ],
+    "bias": 0.0
+   },
+   "Season averages": {
+    "miss": [
+     3.41,
+     3.23,
+     3.61
+    ],
+    "better than usual by": [
+     0.47,
+     0.37,
+     0.58
+    ],
+    "within 3": [
+     51.32,
+     47.76,
+     54.87
+    ],
+    "bias": 0.01,
+    "correlation": 0.53,
+    "picks the team with more": [
+     70.6,
+     65.84,
+     75.07
+    ],
+    "predicted / actual, five groups": [
+     [
+      8.1,
+      7.1
+     ],
+     [
+      9.0,
+      8.4
+     ],
+     [
+      9.6,
+      9.2
+     ],
+     [
+      10.4,
+      10.5
+     ],
+     [
+      12.2,
+      14.2
+     ]
+    ]
+   },
+   "Weighted history": {
+    "miss": [
+     3.16,
+     2.99,
+     3.34
+    ],
+    "better than usual by": [
+     0.73,
+     0.55,
+     0.91
+    ],
+    "within 3": [
+     55.0,
+     51.45,
+     58.42
+    ],
+    "bias": 0.04,
+    "correlation": 0.58,
+    "picks the team with more": [
+     76.37,
+     72.04,
+     80.66
+    ],
+    "predicted / actual, five groups": [
+     [
+      6.7,
+      6.7
+     ],
+     [
+      8.2,
+      8.1
+     ],
+     [
+      9.5,
+      8.9
+     ],
+     [
+      11.0,
+      11.2
+     ],
+     [
+      14.2,
+      14.4
+     ]
+    ]
+   },
+   "GNN": {
+    "miss": [
+     3.16,
+     2.99,
+     3.34
+    ],
+    "better than usual by": [
+     0.73,
+     0.55,
+     0.91
+    ],
+    "within 3": [
+     54.47,
+     50.92,
+     58.03
+    ],
+    "bias": 0.02,
+    "correlation": 0.58,
+    "picks the team with more": [
+     76.37,
+     71.94,
+     80.61
+    ],
+    "predicted / actual, five groups": [
+     [
+      6.5,
+      6.7
+     ],
+     [
+      8.1,
+      8.1
+     ],
+     [
+      9.4,
+      9.0
+     ],
+     [
+      10.9,
+      11.0
+     ],
+     [
+      14.5,
+      14.6
+     ]
+    ]
+   },
+   "perfect model": {
+    "miss": 2.45
+   }
+  }
+ },
+ "calls": {
+  "where to press": {
+   "guessed": {
+    "Season averages": {
+     "busier": {
+      "calls": 553,
+      "right": 57.3,
+      "range": [
+       53.1,
+       61.6
+      ],
+      "any": 44.1,
+      "said x usual": 1.21,
+      "was x usual": 1.27
+     },
+     "quieter": {
+      "calls": 551,
+      "right": 71.5,
+      "range": [
+       67.5,
+       75.2
+      ],
+      "any": 55.9,
+      "said x usual": 0.79,
+      "was x usual": 0.72
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 918,
+      "right": 59.0,
+      "range": [
+       55.7,
+       62.4
+      ],
+      "any": 44.1,
+      "said x usual": 1.26,
+      "was x usual": 1.26
+     },
+     "quieter": {
+      "calls": 677,
+      "right": 71.3,
+      "range": [
+       67.8,
+       74.7
+      ],
+      "any": 55.9,
+      "said x usual": 0.79,
+      "was x usual": 0.72
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 1018,
+      "right": 58.2,
+      "range": [
+       54.9,
+       61.4
+      ],
+      "any": 44.1,
+      "said x usual": 1.28,
+      "was x usual": 1.26
+     },
+     "quieter": {
+      "calls": 856,
+      "right": 71.4,
+      "range": [
+       68.2,
+       74.5
+      ],
+      "any": 55.9,
+      "said x usual": 0.76,
+      "was x usual": 0.73
+     }
+    }
+   },
+   "correct": {
+    "Season averages": {
+     "busier": {
+      "calls": 553,
+      "right": 57.3,
+      "range": [
+       53.1,
+       61.6
+      ],
+      "any": 44.1,
+      "said x usual": 1.21,
+      "was x usual": 1.27
+     },
+     "quieter": {
+      "calls": 551,
+      "right": 71.5,
+      "range": [
+       67.5,
+       75.2
+      ],
+      "any": 55.9,
+      "said x usual": 0.79,
+      "was x usual": 0.72
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 934,
+      "right": 58.2,
+      "range": [
+       55.0,
+       61.5
+      ],
+      "any": 44.1,
+      "said x usual": 1.27,
+      "was x usual": 1.25
+     },
+     "quieter": {
+      "calls": 687,
+      "right": 70.0,
+      "range": [
+       66.5,
+       73.5
+      ],
+      "any": 55.9,
+      "said x usual": 0.79,
+      "was x usual": 0.73
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 1024,
+      "right": 58.4,
+      "range": [
+       55.3,
+       61.6
+      ],
+      "any": 44.1,
+      "said x usual": 1.28,
+      "was x usual": 1.26
+     },
+     "quieter": {
+      "calls": 868,
+      "right": 71.4,
+      "range": [
+       68.3,
+       74.6
+      ],
+      "any": 55.9,
+      "said x usual": 0.76,
+      "was x usual": 0.73
+     }
+    }
+   }
+  },
+  "who to press": {
+   "guessed": {
+    "Season averages": {
+     "busier": {
+      "calls": 2033,
+      "right": 46.9,
+      "range": [
+       44.3,
+       49.7
+      ],
+      "any": 35.9,
+      "said x usual": 1.31,
+      "was x usual": 1.08
+     },
+     "quieter": {
+      "calls": 2280,
+      "right": 73.2,
+      "range": [
+       71.2,
+       75.2
+      ],
+      "any": 64.1,
+      "said x usual": 0.75,
+      "was x usual": 0.77
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 1841,
+      "right": 39.3,
+      "range": [
+       36.4,
+       42.3
+      ],
+      "any": 35.9,
+      "said x usual": 2.03,
+      "was x usual": 2.1
+     },
+     "quieter": {
+      "calls": 4950,
+      "right": 70.4,
+      "range": [
+       68.6,
+       72.0
+      ],
+      "any": 64.1,
+      "said x usual": 0.69,
+      "was x usual": 0.72
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 1957,
+      "right": 40.9,
+      "range": [
+       38.1,
+       43.9
+      ],
+      "any": 35.9,
+      "said x usual": 1.85,
+      "was x usual": 1.91
+     },
+     "quieter": {
+      "calls": 4478,
+      "right": 71.4,
+      "range": [
+       69.6,
+       73.2
+      ],
+      "any": 64.1,
+      "said x usual": 0.71,
+      "was x usual": 0.7
+     }
+    }
+   },
+   "correct": {
+    "Season averages": {
+     "busier": {
+      "calls": 2108,
+      "right": 48.4,
+      "range": [
+       45.8,
+       51.1
+      ],
+      "any": 38.4,
+      "said x usual": 1.35,
+      "was x usual": 1.15
+     },
+     "quieter": {
+      "calls": 2683,
+      "right": 74.6,
+      "range": [
+       72.5,
+       76.6
+      ],
+      "any": 61.6,
+      "said x usual": 0.68,
+      "was x usual": 0.81
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 1926,
+      "right": 37.3,
+      "range": [
+       34.5,
+       40.2
+      ],
+      "any": 38.4,
+      "said x usual": 1.37,
+      "was x usual": 1.33
+     },
+     "quieter": {
+      "calls": 2401,
+      "right": 73.8,
+      "range": [
+       71.6,
+       76.0
+      ],
+      "any": 61.6,
+      "said x usual": 0.77,
+      "was x usual": 0.79
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 2436,
+      "right": 42.7,
+      "range": [
+       40.0,
+       45.4
+      ],
+      "any": 38.4,
+      "said x usual": 1.33,
+      "was x usual": 1.2
+     },
+     "quieter": {
+      "calls": 2059,
+      "right": 74.6,
+      "range": [
+       72.4,
+       76.9
+      ],
+      "any": 61.6,
+      "said x usual": 0.76,
+      "was x usual": 0.78
+     }
+    }
+   }
+  },
+  "where the danger is": {
+   "guessed": {
+    "Season averages": {
+     "busier": {
+      "calls": 876,
+      "right": 67.6,
+      "range": [
+       64.5,
+       70.4
+      ],
+      "any": 46.7,
+      "said x usual": 1.32,
+      "was x usual": 1.51
+     },
+     "quieter": {
+      "calls": 1093,
+      "right": 65.6,
+      "range": [
+       62.7,
+       68.5
+      ],
+      "any": 53.3,
+      "said x usual": 0.77,
+      "was x usual": 0.73
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 1094,
+      "right": 66.0,
+      "range": [
+       63.0,
+       68.9
+      ],
+      "any": 46.7,
+      "said x usual": 1.37,
+      "was x usual": 1.45
+     },
+     "quieter": {
+      "calls": 1414,
+      "right": 67.6,
+      "range": [
+       65.0,
+       70.2
+      ],
+      "any": 53.3,
+      "said x usual": 0.75,
+      "was x usual": 0.69
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 1193,
+      "right": 66.2,
+      "range": [
+       63.3,
+       69.0
+      ],
+      "any": 46.7,
+      "said x usual": 1.47,
+      "was x usual": 1.43
+     },
+     "quieter": {
+      "calls": 1656,
+      "right": 67.1,
+      "range": [
+       64.6,
+       69.5
+      ],
+      "any": 53.3,
+      "said x usual": 0.71,
+      "was x usual": 0.71
+     }
+    }
+   },
+   "correct": {
+    "Season averages": {
+     "busier": {
+      "calls": 876,
+      "right": 67.6,
+      "range": [
+       64.5,
+       70.4
+      ],
+      "any": 46.7,
+      "said x usual": 1.32,
+      "was x usual": 1.51
+     },
+     "quieter": {
+      "calls": 1093,
+      "right": 65.6,
+      "range": [
+       62.7,
+       68.5
+      ],
+      "any": 53.3,
+      "said x usual": 0.77,
+      "was x usual": 0.73
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 1125,
+      "right": 65.4,
+      "range": [
+       62.4,
+       68.3
+      ],
+      "any": 46.7,
+      "said x usual": 1.37,
+      "was x usual": 1.43
+     },
+     "quieter": {
+      "calls": 1443,
+      "right": 67.2,
+      "range": [
+       64.7,
+       69.8
+      ],
+      "any": 53.3,
+      "said x usual": 0.74,
+      "was x usual": 0.69
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 1221,
+      "right": 66.3,
+      "range": [
+       63.6,
+       69.1
+      ],
+      "any": 46.7,
+      "said x usual": 1.47,
+      "was x usual": 1.43
+     },
+     "quieter": {
+      "calls": 1685,
+      "right": 67.1,
+      "range": [
+       64.7,
+       69.6
+      ],
+      "any": 53.3,
+      "said x usual": 0.7,
+      "was x usual": 0.71
+     }
+    }
+   }
+  },
+  "who to stop": {
+   "guessed": {
+    "Season averages": {
+     "busier": {
+      "calls": 1906,
+      "right": 44.4,
+      "range": [
+       41.9,
+       46.9
+      ],
+      "any": 34.1,
+      "said x usual": 1.5,
+      "was x usual": 1.15
+     },
+     "quieter": {
+      "calls": 2443,
+      "right": 75.7,
+      "range": [
+       73.9,
+       77.5
+      ],
+      "any": 65.9,
+      "said x usual": 0.6,
+      "was x usual": 0.54
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 585,
+      "right": 53.2,
+      "range": [
+       48.9,
+       57.2
+      ],
+      "any": 34.1,
+      "said x usual": 1.33,
+      "was x usual": 1.51
+     },
+     "quieter": {
+      "calls": 3968,
+      "right": 72.0,
+      "range": [
+       70.4,
+       73.5
+      ],
+      "any": 65.9,
+      "said x usual": 0.61,
+      "was x usual": 0.62
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 783,
+      "right": 55.3,
+      "range": [
+       51.7,
+       58.7
+      ],
+      "any": 34.1,
+      "said x usual": 1.39,
+      "was x usual": 1.53
+     },
+     "quieter": {
+      "calls": 3803,
+      "right": 73.4,
+      "range": [
+       71.8,
+       75.0
+      ],
+      "any": 65.9,
+      "said x usual": 0.61,
+      "was x usual": 0.58
+     }
+    }
+   },
+   "correct": {
+    "Season averages": {
+     "busier": {
+      "calls": 1901,
+      "right": 51.8,
+      "range": [
+       49.4,
+       54.0
+      ],
+      "any": 40.8,
+      "said x usual": 1.59,
+      "was x usual": 1.29
+     },
+     "quieter": {
+      "calls": 2596,
+      "right": 69.1,
+      "range": [
+       67.3,
+       70.9
+      ],
+      "any": 59.2,
+      "said x usual": 0.54,
+      "was x usual": 0.7
+     }
+    },
+    "Weighted history": {
+     "busier": {
+      "calls": 1326,
+      "right": 58.3,
+      "range": [
+       55.7,
+       60.8
+      ],
+      "any": 40.8,
+      "said x usual": 1.38,
+      "was x usual": 1.5
+     },
+     "quieter": {
+      "calls": 2576,
+      "right": 69.8,
+      "range": [
+       68.1,
+       71.5
+      ],
+      "any": 59.2,
+      "said x usual": 0.67,
+      "was x usual": 0.66
+     }
+    },
+    "GNN": {
+     "busier": {
+      "calls": 1706,
+      "right": 55.7,
+      "range": [
+       53.5,
+       58.0
+      ],
+      "any": 40.8,
+      "said x usual": 1.48,
+      "was x usual": 1.39
+     },
+     "quieter": {
+      "calls": 2488,
+      "right": 69.9,
+      "range": [
+       68.0,
+       71.7
+      ],
+      "any": 59.2,
+      "said x usual": 0.65,
+      "was x usual": 0.65
+     }
+    }
+   }
+  }
+ },
+ "gaps": {
+  "guessed": {
+   "gain": {
+    "Weighted history": {
+     "zone_press": 12.810629844665527,
+     "zone_lost": 5.87441349029541,
+     "zone_box": 7.284635543823242,
+     "pos_press": 10.421598434448242,
+     "pos_box": 8.921777725219727,
+     "team_box": 27.12412452697754,
+     "link_n": 9.46781063079834,
+     "link_fail": 4.214739799499512,
+     "average": 10.764966249465942
+    },
+    "GNN": {
+     "zone_press": 13.247787475585938,
+     "zone_lost": 6.587648391723633,
+     "zone_box": 8.187765121459961,
+     "pos_press": 12.652558326721191,
+     "pos_box": 10.872400283813477,
+     "team_box": 27.223051071166992,
+     "link_n": 11.450177192687988,
+     "link_fail": 5.727493762969971,
+     "average": 11.993610203266144
+    },
+    "formation": {
+     "zone_press": 0.0,
+     "zone_lost": 0.0,
+     "zone_box": 0.0,
+     "pos_press": 0.0,
+     "pos_box": 0.0,
+     "team_box": 0.0,
+     "link_n": 0.0,
+     "link_fail": 0.0,
+     "average": 0.0
+    }
+   },
+   "GNN minus Weighted history": {
+    "zone_press": [
+     0.437,
+     -0.045,
+     0.925
+    ],
+    "zone_lost": [
+     0.713,
+     0.22,
+     1.211
+    ],
+    "zone_box": [
+     0.903,
+     0.298,
+     1.49
+    ],
+    "pos_press": [
+     2.231,
+     1.505,
+     2.965
+    ],
+    "pos_box": [
+     1.951,
+     1.405,
+     2.496
+    ],
+    "team_box": [
+     0.099,
+     -0.538,
+     0.681
+    ],
+    "link_n": [
+     1.982,
+     1.473,
+     2.498
+    ],
+    "link_fail": [
+     1.513,
+     1.228,
+     1.804
+    ],
+    "average": [
+     1.229,
+     0.909,
+     1.552
+    ]
+   },
+   "GNN minus formation": {
+    "zone_press": [
+     13.248,
+     11.14,
+     15.392
+    ],
+    "zone_lost": [
+     6.588,
+     4.868,
+     8.354
+    ],
+    "zone_box": [
+     8.188,
+     6.078,
+     10.302
+    ],
+    "pos_press": [
+     12.653,
+     10.69,
+     14.367
+    ],
+    "pos_box": [
+     10.872,
+     9.44,
+     12.246
+    ],
+    "team_box": [
+     27.223,
+     21.155,
+     32.567
+    ],
+    "link_n": [
+     11.45,
+     10.057,
+     12.677
+    ],
+    "link_fail": [
+     5.727,
+     5.074,
+     6.369
+    ],
+    "average": [
+     11.994,
+     10.621,
+     13.265
+    ]
+   }
+  },
+  "correct": {
+   "gain": {
+    "Weighted history": {
+     "zone_press": 12.484031677246094,
+     "zone_lost": 5.566310882568359,
+     "zone_box": 6.986433029174805,
+     "pos_press": 24.799358367919922,
+     "pos_box": 12.099849700927734,
+     "team_box": 25.689607620239258,
+     "link_n": 21.639007568359375,
+     "link_fail": 4.141736030578613,
+     "average": 14.17579185962677
+    },
+    "GNN": {
+     "zone_press": 12.97198486328125,
+     "zone_lost": 6.2512993812561035,
+     "zone_box": 7.768279075622559,
+     "pos_press": 24.722545623779297,
+     "pos_box": 12.442148208618164,
+     "team_box": 25.812959671020508,
+     "link_n": 21.54323387145996,
+     "link_fail": 5.6883931159973145,
+     "average": 14.650105476379395
+    },
+    "formation": {
+     "zone_press": 0.0,
+     "zone_lost": 0.0,
+     "zone_box": 0.0,
+     "pos_press": 0.0,
+     "pos_box": 0.0,
+     "team_box": 0.0,
+     "link_n": 0.0,
+     "link_fail": 0.0,
+     "average": 0.0
+    }
+   },
+   "GNN minus Weighted history": {
+    "zone_press": [
+     0.488,
+     0.007,
+     0.971
+    ],
+    "zone_lost": [
+     0.685,
+     0.187,
+     1.18
+    ],
+    "zone_box": [
+     0.782,
+     0.152,
+     1.383
+    ],
+    "pos_press": [
+     -0.077,
+     -0.762,
+     0.616
+    ],
+    "pos_box": [
+     0.342,
+     -0.182,
+     0.862
+    ],
+    "team_box": [
+     0.123,
+     -0.539,
+     0.725
+    ],
+    "link_n": [
+     -0.096,
+     -0.452,
+     0.259
+    ],
+    "link_fail": [
+     1.547,
+     1.271,
+     1.826
+    ],
+    "average": [
+     0.474,
+     0.172,
+     0.756
+    ]
+   },
+   "GNN minus formation": {
+    "zone_press": [
+     12.972,
+     10.906,
+     15.077
+    ],
+    "zone_lost": [
+     6.251,
+     4.591,
+     7.959
+    ],
+    "zone_box": [
+     7.768,
+     5.667,
+     9.884
+    ],
+    "pos_press": [
+     24.723,
+     21.533,
+     27.823
+    ],
+    "pos_box": [
+     12.442,
+     10.519,
+     14.259
+    ],
+    "team_box": [
+     25.813,
+     19.677,
+     31.325
+    ],
+    "link_n": [
+     21.543,
+     18.915,
+     24.053
+    ],
+    "link_fail": [
+     5.688,
+     5.046,
+     6.319
+    ],
+    "average": [
+     14.65,
+     13.033,
+     16.158
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "GNN": {
+   "where to press": "warning",
+   "who to press": "leave out",
+   "where the danger is": "warning",
+   "who to stop": "warning",
+   "how much danger": "good"
+  }
+ },
+ "dashboard on its own terms": {
+  "key positions among the 2 most involved": {
+   "dashboard": [
+    23.91,
+    21.88,
+    26.02
+   ],
+   "The usual places": [
+    32.77,
+    30.49,
+    35.06
+   ],
+   "Season averages": [
+    32.23,
+    30.0,
+    34.36
+   ],
+   "GNN": [
+    24.88,
+    22.82,
+    26.85
+   ]
+  },
+  "share of the team's xG from its 2 goal threats": {
+   "dashboard": [
+    39.7,
+    37.66,
+    41.82
+   ],
+   "usual 2 for that formation": [
+    38.05,
+    36.02,
+    40.17
+   ]
+  }
+ },
+ "splits": {
+  "strong opponent (1-6)": {
+   "examples": 228,
+   "where to press": {
+    "The usual places": 75.8,
+    "GNN": 75.6
+   },
+   "who to press": {
+    "The usual places": 57.1,
+    "GNN": 56.9
+   },
+   "where the danger is": {
+    "The usual places": 71.3,
+    "GNN": 70.8
+   },
+   "who to stop": {
+    "The usual places": 35.7,
+    "GNN": 41.9
+   },
+   "box entries miss": {
+    "The usual places": 4.47,
+    "GNN": 3.41
+   }
+  },
+  "middle opponent (7-14)": {
+   "examples": 304,
+   "where to press": {
+    "The usual places": 72.7,
+    "GNN": 75.0
+   },
+   "who to press": {
+    "The usual places": 39.1,
+    "GNN": 42.3
+   },
+   "where the danger is": {
+    "The usual places": 68.4,
+    "GNN": 68.3
+   },
+   "who to stop": {
+    "The usual places": 24.6,
+    "GNN": 27.3
+   },
+   "box entries miss": {
+    "The usual places": 3.61,
+    "GNN": 3.13
+   }
+  },
+  "weak opponent (15-20)": {
+   "examples": 228,
+   "where to press": {
+    "The usual places": 75.0,
+    "GNN": 75.7
+   },
+   "who to press": {
+    "The usual places": 39.3,
+    "GNN": 38.5
+   },
+   "where the danger is": {
+    "The usual places": 66.6,
+    "GNN": 66.9
+   },
+   "who to stop": {
+    "The usual places": 20.4,
+    "GNN": 24.1
+   },
+   "box entries miss": {
+    "The usual places": 3.66,
+    "GNN": 2.94
+   }
+  },
+  "formation guessed right": {
+   "examples": 471,
+   "where to press": {
+    "The usual places": 74.8,
+    "GNN": 74.9
+   },
+   "who to press": {
+    "The usual places": 62.2,
+    "GNN": 62.4
+   },
+   "where the danger is": {
+    "The usual places": 70.1,
+    "GNN": 69.6
+   },
+   "who to stop": {
+    "The usual places": 35.9,
+    "GNN": 40.0
+   },
+   "box entries miss": {
+    "The usual places": 4.0,
+    "GNN": 3.26
+   }
+  },
+  "formation guessed wrong": {
+   "examples": 289,
+   "where to press": {
+    "The usual places": 73.4,
+    "GNN": 76.1
+   },
+   "who to press": {
+    "The usual places": 15.8,
+    "GNN": 18.1
+   },
+   "where the danger is": {
+    "The usual places": 66.5,
+    "GNN": 67.0
+   },
+   "who to stop": {
+    "The usual places": 11.6,
+    "GNN": 15.6
+   },
+   "box entries miss": {
+    "The usual places": 3.69,
+    "GNN": 3.0
+   }
+  }
+ },
+ "most right": [
+  {
+   "match": "Villarreal 1-0 Atl\u00e9tico Madrid",
+   "opponent": "Atl\u00e9tico Madrid",
+   "average right": 95.8,
+   "box entries said / was": [
+    9.7,
+    18.0
+   ],
+   "formation said / was": [
+    "442",
+    "442"
+   ],
+   "where to press": 83.0,
+   "who to press": 100.0,
+   "where the danger is": 100.0,
+   "who to stop": 100.0
+  },
+  {
+   "match": "Sevilla 2-0 Las Palmas",
+   "opponent": "Sevilla",
+   "average right": 91.7,
+   "box entries said / was": [
+    16.4,
+    19.0
+   ],
+   "formation said / was": [
+    "4231",
+    "4231"
+   ],
+   "where to press": 100.0,
+   "who to press": 67.0,
+   "where the danger is": 100.0,
+   "who to stop": 100.0
+  },
+  {
+   "match": "Barcelona 6-0 Sporting Gij\u00f3n",
+   "opponent": "Barcelona",
+   "average right": 91.7,
+   "box entries said / was": [
+    20.7,
+    22.0
+   ],
+   "formation said / was": [
+    "433",
+    "433"
+   ],
+   "where to press": 67.0,
+   "who to press": 100.0,
+   "where the danger is": 100.0,
+   "who to stop": 100.0
+  }
+ ],
+ "most wrong": [
+  {
+   "match": "Rayo Vallecano 2-1 Sporting Gij\u00f3n",
+   "opponent": "Sporting Gij\u00f3n",
+   "average right": 22.2,
+   "box entries said / was": [
+    7.0,
+    5.0
+   ],
+   "formation said / was": [
+    "4231",
+    "4411"
+   ],
+   "where to press": 67.0,
+   "who to press": 0.0,
+   "where the danger is": 22.0,
+   "who to stop": 0.0
+  },
+  {
+   "match": "Granada 2-0 Sporting Gij\u00f3n",
+   "opponent": "Sporting Gij\u00f3n",
+   "average right": 20.7,
+   "box entries said / was": [
+    7.2,
+    1.0
+   ],
+   "formation said / was": [
+    "4231",
+    "442"
+   ],
+   "where to press": 33.0,
+   "who to press": 0.0,
+   "where the danger is": 45.0,
+   "who to stop": 4.0
+  },
+  {
+   "match": "Rayo Vallecano 0-2 Real Betis",
+   "opponent": "Real Betis",
+   "average right": 16.7,
+   "box entries said / was": [
+    7.5,
+    3.0
+   ],
+   "formation said / was": [
+    "4231",
+    "442"
+   ],
+   "where to press": 33.0,
+   "who to press": 0.0,
+   "where the danger is": 33.0,
+   "who to stop": 0.0
+  }
+ ],
+ "2016/17": {
+  "examples": 56,
+  "matches": 28,
+  "questions": {
+   "where to press": {
+    "guessed": {
+     "The usual places": [
+      64.78,
+      59.28,
+      69.94
+     ],
+     "Season averages": [
+      65.08,
+      59.92,
+      70.14
+     ],
+     "Weighted history": [
+      66.47,
+      61.26,
+      71.53
+     ],
+     "GNN": [
+      67.26,
+      62.0,
+      72.22
+     ],
+     "perfect model": 76.32,
+     "minus usual": {
+      "Season averages": [
+       0.3,
+       -2.98,
+       3.57
+      ],
+      "Weighted history": [
+       1.69,
+       -2.08,
+       5.36
+      ],
+      "GNN": [
+       2.48,
+       -1.19,
+       6.35
+      ]
+     }
+    },
+    "correct": {
+     "The usual places": [
+      64.78,
+      59.28,
+      69.94
+     ],
+     "Season averages": [
+      65.08,
+      59.92,
+      70.14
+     ],
+     "Weighted history": [
+      66.67,
+      61.61,
+      71.63
+     ],
+     "GNN": [
+      66.87,
+      61.81,
+      71.78
+     ],
+     "perfect model": 77.15,
+     "minus usual": {
+      "Season averages": [
+       0.3,
+       -2.98,
+       3.57
+      ],
+      "Weighted history": [
+       1.88,
+       -1.79,
+       5.56
+      ],
+      "GNN": [
+       2.08,
+       -1.59,
+       5.75
+      ]
+     }
+    }
+   },
+   "who to press": {
+    "guessed": {
+     "The usual places": [
+      48.51,
+      42.86,
+      54.76
+     ],
+     "Season averages": [
+      45.54,
+      40.18,
+      51.19
+     ],
+     "Weighted history": [
+      44.94,
+      38.99,
+      51.19
+     ],
+     "GNN": [
+      45.24,
+      39.88,
+      50.6
+     ],
+     "Dashboard now": [
+      10.42,
+      5.36,
+      16.07
+     ],
+     "perfect model": 83.26,
+     "minus usual": {
+      "Season averages": [
+       -2.98,
+       -5.36,
+       -0.6
+      ],
+      "Weighted history": [
+       -3.57,
+       -8.93,
+       1.79
+      ],
+      "GNN": [
+       -3.27,
+       -7.44,
+       0.6
+      ],
+      "Dashboard now": [
+       -38.1,
+       -46.43,
+       -30.06
+      ]
+     }
+    },
+    "correct": {
+     "The usual places": [
+      60.71,
+      54.76,
+      66.96
+     ],
+     "Season averages": [
+      53.87,
+      47.92,
+      59.82
+     ],
+     "Weighted history": [
+      62.2,
+      57.44,
+      67.26
+     ],
+     "GNN": [
+      60.42,
+      55.06,
+      65.77
+     ],
+     "perfect model": 83.57,
+     "minus usual": {
+      "Season averages": [
+       -6.85,
+       -11.9,
+       -2.08
+      ],
+      "Weighted history": [
+       1.49,
+       -2.38,
+       5.06
+      ],
+      "GNN": [
+       -0.3,
+       -3.57,
+       2.68
+      ]
+     }
+    }
+   },
+   "where the danger is": {
+    "guessed": {
+     "The usual places": [
+      70.73,
+      67.61,
+      73.77
+     ],
+     "Season averages": [
+      70.43,
+      67.24,
+      73.61
+     ],
+     "Weighted history": [
+      70.14,
+      67.0,
+      73.29
+     ],
+     "GNN": [
+      70.49,
+      67.0,
+      73.89
+     ],
+     "perfect model": 70.19,
+     "minus usual": {
+      "Season averages": [
+       -0.3,
+       -1.79,
+       0.89
+      ],
+      "Weighted history": [
+       -0.6,
+       -1.79,
+       0.0
+      ],
+      "GNN": [
+       -0.24,
+       -2.32,
+       1.79
+      ]
+     }
+    },
+    "correct": {
+     "The usual places": [
+      70.73,
+      67.61,
+      73.77
+     ],
+     "Season averages": [
+      70.43,
+      67.24,
+      73.61
+     ],
+     "Weighted history": [
+      70.73,
+      67.46,
+      73.91
+     ],
+     "GNN": [
+      69.9,
+      66.26,
+      73.41
+     ],
+     "perfect model": 69.09,
+     "minus usual": {
+      "Season averages": [
+       -0.3,
+       -1.79,
+       0.89
+      ],
+      "Weighted history": [
+       -0.0,
+       -0.89,
+       0.89
+      ],
+      "GNN": [
+       -0.83,
+       -3.1,
+       1.25
+      ]
+     }
+    }
+   },
+   "who to stop": {
+    "guessed": {
+     "The usual places": [
+      41.37,
+      36.46,
+      46.06
+     ],
+     "Season averages": [
+      41.07,
+      35.42,
+      46.65
+     ],
+     "Weighted history": [
+      34.37,
+      27.38,
+      41.29
+     ],
+     "GNN": [
+      38.54,
+      32.36,
+      44.64
+     ],
+     "Dashboard now": [
+      26.3,
+      20.27,
+      32.18
+     ],
+     "perfect model": 49.14,
+     "minus usual": {
+      "Season averages": [
+       -0.3,
+       -3.87,
+       2.98
+      ],
+      "Weighted history": [
+       -6.99,
+       -11.9,
+       -2.23
+      ],
+      "GNN": [
+       -2.83,
+       -7.59,
+       1.79
+      ],
+      "Dashboard now": [
+       -15.07,
+       -22.47,
+       -7.81
+      ]
+     }
+    },
+    "correct": {
+     "The usual places": [
+      45.27,
+      39.69,
+      50.67
+     ],
+     "Season averages": [
+      45.39,
+      38.99,
+      51.86
+     ],
+     "Weighted history": [
+      52.52,
+      45.6,
+      59.44
+     ],
+     "GNN": [
+      53.42,
+      46.39,
+      60.57
+     ],
+     "perfect model": 50.15,
+     "minus usual": {
+      "Season averages": [
+       0.12,
+       -6.13,
+       6.7
+      ],
+      "Weighted history": [
+       7.25,
+       1.41,
+       13.06
+      ],
+      "GNN": [
+       8.15,
+       2.16,
+       14.1
+      ]
+     }
+    }
+   }
+  },
+  "box entries": {
+   "guessed": {
+    "The usual places": {
+     "miss": [
+      5.34,
+      4.19,
+      6.63
+     ],
+     "better than usual by": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "within 3": [
+      32.14,
+      19.64,
+      46.43
+     ],
+     "bias": -1.24
+    },
+    "Season averages": {
+     "miss": [
+      3.9,
+      3.14,
+      4.79
+     ],
+     "better than usual by": [
+      1.44,
+      0.79,
+      2.05
+     ],
+     "within 3": [
+      53.57,
+      41.07,
+      66.07
+     ],
+     "bias": -0.27,
+     "correlation": 0.75,
+     "picks the team with more": [
+      82.14,
+      67.86,
+      96.43
+     ],
+     "predicted / actual, five groups": [
+      [
+       7.4,
+       5.2
+      ],
+      [
+       8.6,
+       6.5
+      ],
+      [
+       11.4,
+       10.5
+      ],
+      [
+       13.1,
+       13.3
+      ],
+      [
+       13.9,
+       20.5
+      ]
+     ]
+    },
+    "Weighted history": {
+     "miss": [
+      3.17,
+      2.58,
+      3.82
+     ],
+     "better than usual by": [
+      2.16,
+      1.03,
+      3.33
+     ],
+     "within 3": [
+      55.36,
+      42.86,
+      67.86
+     ],
+     "bias": 0.79,
+     "correlation": 0.81,
+     "picks the team with more": [
+      82.14,
+      67.86,
+      96.43
+     ],
+     "predicted / actual, five groups": [
+      [
+       6.0,
+       4.8
+      ],
+      [
+       8.1,
+       7.0
+      ],
+      [
+       11.7,
+       10.7
+      ],
+      [
+       15.3,
+       14.0
+      ],
+      [
+       19.0,
+       19.6
+      ]
+     ]
+    },
+    "GNN": {
+     "miss": [
+      3.32,
+      2.73,
+      3.91
+     ],
+     "better than usual by": [
+      2.02,
+      0.77,
+      3.3
+     ],
+     "within 3": [
+      55.36,
+      44.64,
+      66.07
+     ],
+     "bias": 1.11,
+     "correlation": 0.81,
+     "picks the team with more": [
+      82.14,
+      67.86,
+      96.43
+     ],
+     "predicted / actual, five groups": [
+      [
+       5.7,
+       4.5
+      ],
+      [
+       7.7,
+       7.3
+      ],
+      [
+       11.9,
+       10.9
+      ],
+      [
+       16.1,
+       13.8
+      ],
+      [
+       20.3,
+       19.6
+      ]
+     ]
+    },
+    "perfect model": {
+     "miss": 2.81
+    }
+   },
+   "correct": {
+    "The usual places": {
+     "miss": [
+      5.34,
+      4.19,
+      6.63
+     ],
+     "better than usual by": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "within 3": [
+      32.14,
+      19.64,
+      46.43
+     ],
+     "bias": -1.24
+    },
+    "Season averages": {
+     "miss": [
+      3.9,
+      3.14,
+      4.79
+     ],
+     "better than usual by": [
+      1.44,
+      0.79,
+      2.05
+     ],
+     "within 3": [
+      53.57,
+      41.07,
+      66.07
+     ],
+     "bias": -0.27,
+     "correlation": 0.75,
+     "picks the team with more": [
+      82.14,
+      67.86,
+      96.43
+     ],
+     "predicted / actual, five groups": [
+      [
+       7.4,
+       5.2
+      ],
+      [
+       8.6,
+       6.5
+      ],
+      [
+       11.4,
+       10.5
+      ],
+      [
+       13.1,
+       13.3
+      ],
+      [
+       13.9,
+       20.5
+      ]
+     ]
+    },
+    "Weighted history": {
+     "miss": [
+      3.25,
+      2.65,
+      3.9
+     ],
+     "better than usual by": [
+      2.08,
+      1.01,
+      3.19
+     ],
+     "within 3": [
+      57.14,
+      44.64,
+      69.64
+     ],
+     "bias": 0.42,
+     "correlation": 0.79,
+     "picks the team with more": [
+      85.71,
+      71.43,
+      96.43
+     ],
+     "predicted / actual, five groups": [
+      [
+       5.8,
+       4.8
+      ],
+      [
+       8.0,
+       6.8
+      ],
+      [
+       11.4,
+       11.3
+      ],
+      [
+       14.8,
+       14.3
+      ],
+      [
+       18.1,
+       19.0
+      ]
+     ]
+    },
+    "GNN": {
+     "miss": [
+      3.33,
+      2.74,
+      3.93
+     ],
+     "better than usual by": [
+      2.0,
+      0.81,
+      3.24
+     ],
+     "within 3": [
+      58.93,
+      48.21,
+      69.64
+     ],
+     "bias": 0.73,
+     "correlation": 0.79,
+     "picks the team with more": [
+      85.71,
+      71.43,
+      96.43
+     ],
+     "predicted / actual, five groups": [
+      [
+       5.6,
+       4.8
+      ],
+      [
+       7.6,
+       6.8
+      ],
+      [
+       11.6,
+       11.1
+      ],
+      [
+       15.6,
+       14.5
+      ],
+      [
+       19.3,
+       19.0
+      ]
+     ]
+    },
+    "perfect model": {
+     "miss": 2.71
+    }
+   }
+  },
+  "calls": {
+   "where to press": {
+    "guessed": {
+     "Season averages": {
+      "busier": {
+       "calls": 44,
+       "right": 72.7,
+       "range": [
+        60.4,
+        85.4
+       ],
+       "any": 47.0,
+       "said x usual": 1.22,
+       "was x usual": 1.49
+      },
+      "quieter": {
+       "calls": 64,
+       "right": 79.7,
+       "range": [
+        69.8,
+        88.6
+       ],
+       "any": 53.0,
+       "said x usual": 0.76,
+       "was x usual": 0.65
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 82,
+       "right": 63.4,
+       "range": [
+        53.4,
+        74.0
+       ],
+       "any": 47.0,
+       "said x usual": 1.29,
+       "was x usual": 1.34
+      },
+      "quieter": {
+       "calls": 88,
+       "right": 76.1,
+       "range": [
+        67.5,
+        84.5
+       ],
+       "any": 53.0,
+       "said x usual": 0.75,
+       "was x usual": 0.67
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 112,
+       "right": 65.2,
+       "range": [
+        57.7,
+        72.8
+       ],
+       "any": 47.0,
+       "said x usual": 1.33,
+       "was x usual": 1.34
+      },
+      "quieter": {
+       "calls": 114,
+       "right": 73.7,
+       "range": [
+        65.3,
+        81.7
+       ],
+       "any": 53.0,
+       "said x usual": 0.69,
+       "was x usual": 0.72
+      }
+     }
+    },
+    "correct": {
+     "Season averages": {
+      "busier": {
+       "calls": 44,
+       "right": 72.7,
+       "range": [
+        60.4,
+        85.4
+       ],
+       "any": 47.0,
+       "said x usual": 1.22,
+       "was x usual": 1.49
+      },
+      "quieter": {
+       "calls": 64,
+       "right": 79.7,
+       "range": [
+        69.8,
+        88.6
+       ],
+       "any": 53.0,
+       "said x usual": 0.76,
+       "was x usual": 0.65
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 89,
+       "right": 65.2,
+       "range": [
+        55.3,
+        75.3
+       ],
+       "any": 47.0,
+       "said x usual": 1.3,
+       "was x usual": 1.36
+      },
+      "quieter": {
+       "calls": 87,
+       "right": 77.0,
+       "range": [
+        68.7,
+        84.9
+       ],
+       "any": 53.0,
+       "said x usual": 0.75,
+       "was x usual": 0.67
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 110,
+       "right": 62.7,
+       "range": [
+        54.4,
+        71.3
+       ],
+       "any": 47.0,
+       "said x usual": 1.35,
+       "was x usual": 1.33
+      },
+      "quieter": {
+       "calls": 113,
+       "right": 70.8,
+       "range": [
+        61.5,
+        79.5
+       ],
+       "any": 53.0,
+       "said x usual": 0.69,
+       "was x usual": 0.75
+      }
+     }
+    }
+   },
+   "who to press": {
+    "guessed": {
+     "Season averages": {
+      "busier": {
+       "calls": 293,
+       "right": 65.9,
+       "range": [
+        58.9,
+        72.6
+       ],
+       "any": 47.6,
+       "said x usual": 1.33,
+       "was x usual": 1.26
+      },
+      "quieter": {
+       "calls": 90,
+       "right": 61.1,
+       "range": [
+        52.0,
+        69.6
+       ],
+       "any": 52.4,
+       "said x usual": 0.74,
+       "was x usual": 0.94
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 131,
+       "right": 78.6,
+       "range": [
+        70.0,
+        87.2
+       ],
+       "any": 47.6,
+       "said x usual": 1.43,
+       "was x usual": 2.35
+      },
+      "quieter": {
+       "calls": 372,
+       "right": 66.4,
+       "range": [
+        60.1,
+        73.0
+       ],
+       "any": 52.4,
+       "said x usual": 0.69,
+       "was x usual": 0.73
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 168,
+       "right": 78.6,
+       "range": [
+        70.9,
+        85.7
+       ],
+       "any": 47.6,
+       "said x usual": 1.41,
+       "was x usual": 1.99
+      },
+      "quieter": {
+       "calls": 281,
+       "right": 71.9,
+       "range": [
+        65.4,
+        78.5
+       ],
+       "any": 52.4,
+       "said x usual": 0.66,
+       "was x usual": 0.59
+      }
+     }
+    },
+    "correct": {
+     "Season averages": {
+      "busier": {
+       "calls": 295,
+       "right": 71.2,
+       "range": [
+        65.2,
+        77.2
+       ],
+       "any": 53.7,
+       "said x usual": 1.46,
+       "was x usual": 1.48
+      },
+      "quieter": {
+       "calls": 180,
+       "right": 62.2,
+       "range": [
+        53.0,
+        71.0
+       ],
+       "any": 46.3,
+       "said x usual": 0.41,
+       "was x usual": 0.97
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 210,
+       "right": 71.4,
+       "range": [
+        64.4,
+        78.8
+       ],
+       "any": 53.7,
+       "said x usual": 1.41,
+       "was x usual": 1.79
+      },
+      "quieter": {
+       "calls": 230,
+       "right": 63.5,
+       "range": [
+        53.7,
+        73.0
+       ],
+       "any": 46.3,
+       "said x usual": 0.71,
+       "was x usual": 0.87
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 314,
+       "right": 68.8,
+       "range": [
+        62.1,
+        75.4
+       ],
+       "any": 53.7,
+       "said x usual": 1.43,
+       "was x usual": 1.5
+      },
+      "quieter": {
+       "calls": 223,
+       "right": 63.2,
+       "range": [
+        53.7,
+        72.6
+       ],
+       "any": 46.3,
+       "said x usual": 0.67,
+       "was x usual": 0.87
+      }
+     }
+    }
+   },
+   "where the danger is": {
+    "guessed": {
+     "Season averages": {
+      "busier": {
+       "calls": 125,
+       "right": 71.2,
+       "range": [
+        61.9,
+        80.0
+       ],
+       "any": 49.1,
+       "said x usual": 1.52,
+       "was x usual": 1.92
+      },
+      "quieter": {
+       "calls": 103,
+       "right": 77.7,
+       "range": [
+        68.8,
+        86.3
+       ],
+       "any": 50.9,
+       "said x usual": 0.75,
+       "was x usual": 0.55
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 141,
+       "right": 69.5,
+       "range": [
+        61.6,
+        77.9
+       ],
+       "any": 49.1,
+       "said x usual": 1.69,
+       "was x usual": 1.76
+      },
+      "quieter": {
+       "calls": 88,
+       "right": 73.9,
+       "range": [
+        62.3,
+        83.3
+       ],
+       "any": 50.9,
+       "said x usual": 0.72,
+       "was x usual": 0.59
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 155,
+       "right": 69.0,
+       "range": [
+        61.2,
+        76.6
+       ],
+       "any": 49.1,
+       "said x usual": 1.94,
+       "was x usual": 1.69
+      },
+      "quieter": {
+       "calls": 130,
+       "right": 74.6,
+       "range": [
+        66.9,
+        82.0
+       ],
+       "any": 50.9,
+       "said x usual": 0.63,
+       "was x usual": 0.58
+      }
+     }
+    },
+    "correct": {
+     "Season averages": {
+      "busier": {
+       "calls": 125,
+       "right": 71.2,
+       "range": [
+        61.9,
+        80.0
+       ],
+       "any": 49.1,
+       "said x usual": 1.52,
+       "was x usual": 1.92
+      },
+      "quieter": {
+       "calls": 103,
+       "right": 77.7,
+       "range": [
+        68.8,
+        86.3
+       ],
+       "any": 50.9,
+       "said x usual": 0.75,
+       "was x usual": 0.55
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 137,
+       "right": 70.1,
+       "range": [
+        61.9,
+        78.3
+       ],
+       "any": 49.1,
+       "said x usual": 1.68,
+       "was x usual": 1.8
+      },
+      "quieter": {
+       "calls": 97,
+       "right": 75.3,
+       "range": [
+        65.6,
+        83.3
+       ],
+       "any": 50.9,
+       "said x usual": 0.69,
+       "was x usual": 0.55
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 154,
+       "right": 69.5,
+       "range": [
+        61.8,
+        77.2
+       ],
+       "any": 49.1,
+       "said x usual": 1.9,
+       "was x usual": 1.71
+      },
+      "quieter": {
+       "calls": 134,
+       "right": 73.1,
+       "range": [
+        65.2,
+        80.6
+       ],
+       "any": 50.9,
+       "said x usual": 0.63,
+       "was x usual": 0.59
+      }
+     }
+    }
+   },
+   "who to stop": {
+    "guessed": {
+     "Season averages": {
+      "busier": {
+       "calls": 208,
+       "right": 46.2,
+       "range": [
+        39.2,
+        53.4
+       ],
+       "any": 30.4,
+       "said x usual": 1.49,
+       "was x usual": 1.14
+      },
+      "quieter": {
+       "calls": 118,
+       "right": 89.8,
+       "range": [
+        84.8,
+        94.3
+       ],
+       "any": 69.6,
+       "said x usual": 0.65,
+       "was x usual": 0.31
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 28,
+       "right": 67.9,
+       "range": [
+        48.0,
+        85.7
+       ],
+       "any": 30.4,
+       "said x usual": 1.26,
+       "was x usual": 1.61
+      },
+      "quieter": {
+       "calls": 312,
+       "right": 77.2,
+       "range": [
+        72.4,
+        82.1
+       ],
+       "any": 69.6,
+       "said x usual": 0.62,
+       "was x usual": 0.57
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 110,
+       "right": 57.3,
+       "range": [
+        47.7,
+        66.1
+       ],
+       "any": 30.4,
+       "said x usual": 1.44,
+       "was x usual": 1.44
+      },
+      "quieter": {
+       "calls": 234,
+       "right": 80.8,
+       "range": [
+        74.2,
+        86.8
+       ],
+       "any": 69.6,
+       "said x usual": 0.56,
+       "was x usual": 0.45
+      }
+     }
+    },
+    "correct": {
+     "Season averages": {
+      "busier": {
+       "calls": 181,
+       "right": 55.2,
+       "range": [
+        46.6,
+        63.5
+       ],
+       "any": 39.0,
+       "said x usual": 1.58,
+       "was x usual": 1.32
+      },
+      "quieter": {
+       "calls": 138,
+       "right": 76.8,
+       "range": [
+        69.7,
+        83.6
+       ],
+       "any": 61.0,
+       "said x usual": 0.39,
+       "was x usual": 0.63
+      }
+     },
+     "Weighted history": {
+      "busier": {
+       "calls": 87,
+       "right": 65.5,
+       "range": [
+        55.4,
+        75.7
+       ],
+       "any": 39.0,
+       "said x usual": 1.37,
+       "was x usual": 1.78
+      },
+      "quieter": {
+       "calls": 182,
+       "right": 74.7,
+       "range": [
+        68.1,
+        80.9
+       ],
+       "any": 61.0,
+       "said x usual": 0.6,
+       "was x usual": 0.64
+      }
+     },
+     "GNN": {
+      "busier": {
+       "calls": 157,
+       "right": 51.0,
+       "range": [
+        43.3,
+        58.3
+       ],
+       "any": 39.0,
+       "said x usual": 1.62,
+       "was x usual": 1.37
+      },
+      "quieter": {
+       "calls": 175,
+       "right": 73.1,
+       "range": [
+        65.5,
+        79.9
+       ],
+       "any": 61.0,
+       "said x usual": 0.55,
+       "was x usual": 0.57
+      }
+     }
+    }
+   }
+  },
+  "gaps": {
+   "guessed": {
+    "gain": {
+     "Weighted history": {
+      "zone_press": 27.348459243774414,
+      "zone_lost": 10.08778190612793,
+      "zone_box": 21.909088134765625,
+      "pos_press": 0.597912073135376,
+      "pos_box": 10.193997383117676,
+      "team_box": 58.827911376953125,
+      "link_n": 1.8692731857299805,
+      "link_fail": 6.344139575958252,
+      "average": 17.147320359945297
+     },
+     "GNN": {
+      "zone_press": 30.567485809326172,
+      "zone_lost": 11.069917678833008,
+      "zone_box": 24.087989807128906,
+      "pos_press": 2.8969764709472656,
+      "pos_box": 12.569838523864746,
+      "team_box": 58.68439483642578,
+      "link_n": 3.146684169769287,
+      "link_fail": 6.883769989013672,
+      "average": 18.738382160663605
+     },
+     "formation": {
+      "zone_press": 0.0,
+      "zone_lost": 0.0,
+      "zone_box": 0.0,
+      "pos_press": 0.0,
+      "pos_box": 0.0,
+      "team_box": 0.0,
+      "link_n": 0.0,
+      "link_fail": 0.0,
+      "average": 0.0
+     }
+    },
+    "GNN minus Weighted history": {
+     "zone_press": [
+      3.219,
+      1.559,
+      4.58
+     ],
+     "zone_lost": [
+      0.982,
+      -2.47,
+      4.5
+     ],
+     "zone_box": [
+      2.179,
+      -2.192,
+      6.046
+     ],
+     "pos_press": [
+      2.299,
+      -0.036,
+      4.869
+     ],
+     "pos_box": [
+      2.376,
+      -0.658,
+      5.307
+     ],
+     "team_box": [
+      -0.144,
+      -4.848,
+      2.436
+     ],
+     "link_n": [
+      1.277,
+      0.411,
+      2.353
+     ],
+     "link_fail": [
+      0.54,
+      -0.83,
+      2.012
+     ],
+     "average": [
+      1.591,
+      -0.343,
+      3.263
+     ]
+    },
+    "GNN minus formation": {
+     "zone_press": [
+      30.567,
+      22.889,
+      36.827
+     ],
+     "zone_lost": [
+      11.07,
+      1.194,
+      20.147
+     ],
+     "zone_box": [
+      24.088,
+      12.76,
+      33.974
+     ],
+     "pos_press": [
+      2.897,
+      -6.205,
+      12.86
+     ],
+     "pos_box": [
+      12.57,
+      5.527,
+      19.653
+     ],
+     "team_box": [
+      58.684,
+      38.662,
+      71.18
+     ],
+     "link_n": [
+      3.147,
+      -1.967,
+      8.994
+     ],
+     "link_fail": [
+      6.884,
+      3.64,
+      9.996
+     ],
+     "average": [
+      18.738,
+      12.414,
+      23.978
+     ]
+    }
+   },
+   "correct": {
+    "gain": {
+     "Weighted history": {
+      "zone_press": 27.43486785888672,
+      "zone_lost": 9.050703048706055,
+      "zone_box": 23.802995681762695,
+      "pos_press": 20.526546478271484,
+      "pos_box": 18.5584716796875,
+      "team_box": 59.16279602050781,
+      "link_n": 15.565997123718262,
+      "link_fail": 6.153613090515137,
+      "average": 22.531998872756958
+     },
+     "GNN": {
+      "zone_press": 30.739086151123047,
+      "zone_lost": 9.800052642822266,
+      "zone_box": 26.083309173583984,
+      "pos_press": 21.943002700805664,
+      "pos_box": 19.79355239868164,
+      "team_box": 59.563232421875,
+      "link_n": 13.116544723510742,
+      "link_fail": 7.281881332397461,
+      "average": 23.540082693099976
+     },
+     "formation": {
+      "zone_press": 0.0,
+      "zone_lost": 0.0,
+      "zone_box": 0.0,
+      "pos_press": 0.0,
+      "pos_box": 0.0,
+      "team_box": 0.0,
+      "link_n": 0.0,
+      "link_fail": 0.0,
+      "average": 0.0
+     }
+    },
+    "GNN minus Weighted history": {
+     "zone_press": [
+      3.304,
+      1.739,
+      4.583
+     ],
+     "zone_lost": [
+      0.749,
+      -2.89,
+      4.384
+     ],
+     "zone_box": [
+      2.28,
+      -2.135,
+      6.077
+     ],
+     "pos_press": [
+      1.416,
+      -1.511,
+      4.112
+     ],
+     "pos_box": [
+      1.235,
+      -2.681,
+      4.637
+     ],
+     "team_box": [
+      0.4,
+      -4.047,
+      2.819
+     ],
+     "link_n": [
+      -2.449,
+      -5.201,
+      -0.087
+     ],
+     "link_fail": [
+      1.128,
+      -0.291,
+      2.663
+     ],
+     "average": [
+      1.008,
+      -1.287,
+      2.853
+     ]
+    },
+    "GNN minus formation": {
+     "zone_press": [
+      30.739,
+      23.449,
+      36.745
+     ],
+     "zone_lost": [
+      9.8,
+      -0.524,
+      19.089
+     ],
+     "zone_box": [
+      26.083,
+      14.267,
+      36.179
+     ],
+     "pos_press": [
+      21.943,
+      8.784,
+      33.743
+     ],
+     "pos_box": [
+      19.794,
+      9.663,
+      28.775
+     ],
+     "team_box": [
+      59.563,
+      40.774,
+      71.179
+     ],
+     "link_n": [
+      13.117,
+      4.911,
+      20.919
+     ],
+     "link_fail": [
+      7.282,
+      4.132,
+      10.263
+     ],
+     "average": [
+      23.54,
+      15.715,
+      29.801
+     ]
+    }
+   }
+  },
+  "verdict": {
+   "GNN": {
+    "where to press": "warning",
+    "who to press": "warning",
+    "where the danger is": "warning",
+    "who to stop": "leave out",
+    "how much danger": "good"
+   }
+  }
+ }
+}
